@@ -1,0 +1,881 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; connect-src 'self'; img-src 'self' data:; base-uri 'none'; form-action 'none'"><title>FretDesk</title>
+<style>
+:root{color-scheme:dark;--bg:#17191a;--surface:#222527;--line:#414748;--ink:#f1f1eb;--mute:#b7c0be;--accent:#c6ee80;font:16px/1.5 'Segoe UI',sans-serif}*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink)}main{max-width:960px;margin:auto;padding:40px 20px 64px}header{display:flex;align-items:baseline;justify-content:space-between;border-bottom:1px solid var(--line);padding-bottom:18px}h1,h2,p{margin:0 0 12px}h1{font-size:clamp(30px,6vw,48px);line-height:1.15;letter-spacing:-.045em}small,.muted{color:var(--mute)}.panel,dialog{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:20px;margin-top:20px}.controls,.bar{display:flex;align-items:end;flex-wrap:wrap;gap:10px}label{display:grid;gap:5px;font-size:.9rem}input,select,button,.file{max-width:100%;font:inherit;padding:8px 12px;border:1px solid #56605e;border-radius:7px;background:#2d3233;color:var(--ink)}button,.file{cursor:pointer}.primary{background:var(--accent);border-color:var(--accent);color:#19250b;font-weight:650}.file{display:inline-block}button:disabled{opacity:.5;cursor:default}button:hover:enabled,.file:hover{filter:brightness(1.13)}:focus-visible{outline:2px solid var(--accent);outline-offset:3px}.file:focus-within{outline:2px solid var(--accent)}.file input{width:1px;height:1px;position:absolute;clip-path:inset(50%)}code{overflow-wrap:anywhere;color:#d7e8b9}.status{overflow-wrap:anywhere;margin:10px 0 0;color:var(--accent);min-height:1.4em}.error{color:#ffb8a5}.row{display:grid;grid-template-columns:minmax(140px,1fr) minmax(180px,2fr) auto;align-items:center;gap:14px;padding:11px 0;border-top:1px solid var(--line)}.summary{color:var(--mute);overflow-wrap:anywhere}.bar{justify-content:space-between;margin-bottom:15px}details{margin-top:12px}summary{cursor:pointer}ol{padding-left:24px}li{padding:3px 0}dialog{color:var(--ink);width:min(620px,94vw);max-height:85vh;margin:auto}dialog::backdrop{background:#07090ac9}.slot{border-top:1px solid var(--line);padding:10px 0}.slot input{width:100%}.slot select{max-width:100%}.slot select,.slot input{min-width:0}.slot button{margin:6px 6px 0 0}#editMsg{margin:8px 0;color:var(--accent)}.dialogfoot{margin-top:18px}footer{margin-top:16px;color:var(--mute)}[hidden]{display:none!important}@media(max-width:600px){.row{grid-template-columns:1fr auto}.row .summary{grid-column:1;grid-row:2}.row button{grid-column:2;grid-row:1/3}header{display:block}}
+
+#soloBox{border-top:1px solid var(--line);padding:12px 0 0;margin-top:12px}.switch{display:inline-flex;align-items:center;gap:9px;cursor:pointer}.switch input{width:21px;height:21px;accent-color:var(--accent)}#soloState{color:var(--accent);font-weight:600}#soloBox small{display:block;margin-left:34px}
+.headrow,.row{display:grid;grid-template-columns:minmax(110px,1fr) minmax(130px,1.25fr) minmax(130px,1.25fr) 60px;gap:14px;align-items:center}.headrow{font-size:.85rem;color:var(--mute);padding:10px 0}.new.changed{color:var(--accent)}.row span{overflow-wrap:anywhere}.row small{font-size:.8rem}
+.pair{display:grid;grid-template-columns:1fr 1fr;gap:12px}.pair>div,#recordBox{background:#181c1d;padding:12px 14px;border-radius:8px}.pair p{margin:4px 0 0;overflow-wrap:anywhere}#draftValue{color:var(--accent)}#recordBox{margin:12px 0;border-left:3px solid #718575}#recordBox.listening{border-color:var(--accent)}#recordBox.listening strong:before{content:"● ";color:var(--accent)}#slots label{margin:8px 0}#slots input,#slots select{width:100%}#editMsg{margin:4px 0 10px;color:var(--mute)}#advanced .controls{margin-top:8px}
+@media(max-width:650px){.headrow{display:none}.row{grid-template-columns:1fr auto;gap:4px 8px}.row div{grid-column:1;grid-row:1}.row button{grid-column:2;grid-row:1/4}.row .current,.row .new{grid-column:1}.row .current:before{content:"Current · ";color:var(--mute)}.row .new:before{content:"New · ";color:var(--mute)}}
+.brand{display:flex;align-items:center;gap:14px}.brand h1{font-size:36px;letter-spacing:-1.8px}.brand small{font-size:14px}header{align-items:center}#kind{margin-bottom:4px}#nextStep{margin-bottom:10px}.status:empty{display:none}
+#guide{border-top:1px solid var(--line);padding-top:10px}details summary{width:fit-content;color:#d0dccc}details[open]>summary{margin-bottom:8px}#guide details{margin:10px 0 4px 15px}
+#targetLabel{margin-top:12px}#targetLabel small{color:var(--mute)}#monitor{display:grid;gap:2px;border:1px solid var(--line);border-radius:6px;padding:8px 12px;margin:10px 0;overflow-wrap:anywhere}
+#monitor[data-active="true"]{border-color:var(--accent);background:#263425}#monitor[data-active="true"] b{color:var(--accent)}#recordBox button{font-size:.85rem;padding:5px 10px}
+#slots>details{border-top:1px solid var(--line);padding-top:8px;margin-top:8px}.dialogfoot{justify-content:flex-end}.dialogfoot .primary{order:2}
+#dialog{width:min(460px,94vw)}#actionMap::after{content:" / "}#recordBox{margin:8px 0 14px}#recordState{margin:0;font-size:1.5rem}#recordState:focus{outline:0}#options .pair{margin-top:12px}#options #apply{margin-top:12px}.inputFeedback{display:block;color:var(--mute);margin-top:3px}
+#dialog[data-review] #options{display:none}
+#dialog:not([data-review]) #options:not([open])~.dialogfoot #apply,#dialog:has(.listening) .dialogfoot #apply{display:none}
+.dialogfoot #recordAgain{margin-right:auto}
+
+#scopeTabs{display:flex;gap:4px;margin:18px 0 12px;border-bottom:1px solid var(--line)}
+#scopeTabs button{min-width:7rem;border:0;border-bottom:3px solid transparent;background:transparent;border-radius:5px 5px 0 0;color:var(--mute);font-weight:600}
+#scopeTabs button[aria-selected=true]{border-bottom-color:var(--accent);background:#2c372b;color:var(--ink)}
+#scopeHelp{color:var(--mute)}#context{margin:16px 0 8px}
+#installNotice:not([hidden]){position:fixed;z-index:8;bottom:16px;left:50%;transform:translateX(-50%);display:flex;align-items:center;gap:12px;background:#223026;color:#eff7ec;border:1px solid #9fbf96;border-radius:8px;padding:10px 15px;box-shadow:0 4px 20px #0008;width:max-content;max-width:90vw}#installNotice.error{border-color:#ed998c;background:#382525}#installProgress{accent-color:var(--accent);width:55px}#dismissInstall{flex:none}
+</style><main><header><div class="brand"><img alt="" width="50" height="50" src="data:image/png;base64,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"><div><h1>FretDesk</h1><small>Stage Tour controller mapper</small></div></div><small>Steam for Windows · Build 27266962</small></header>
+<section class="panel" aria-labelledby="kind">
+<h2 id="kind">Opening bindings…</h2><p id="nextStep"></p>
+<div hidden><label id="families">Controller file<select id="family"><option value="instruments">Instruments</option><option value="gamepads">Gamepads</option></select></label></div>
+<label class="file primary" id="supply" hidden>Choose original file<input type="file" id="stockfile" accept=".bundle,.original,.bak"></label>
+<details id="guide"><summary>Find the controller file in Steam</summary>
+<p id="installedTarget" hidden>Install changes writes to<br><code id="installedPath"></code></p>
+<ol><li>In your Steam <b>Library</b>, right-click <b>Stage Tour</b>. Choose <b>Manage → Browse local files</b>.</li>
+<li>In the window that opens, follow these folders in order.<br><code>StageTour_Data → StreamingAssets → aa → StandaloneWindows64</code></li>
+<li>Find this file for the selected controller profile.<br><code id="bundleName"></code></li></ol>
+<details><summary>I need an original copy</summary><p>If you saved a clean copy earlier, select <b>Choose original file</b> and pick that backup.</p>
+<p>If you have no backup, quit the game and copy your customized files somewhere outside the game folder first. Steam verification can replace modified files.</p>
+<ol><li>In Steam, right-click <b>Stage Tour → Properties → Installed Files → Verify integrity of game files</b>.</li>
+<li>When Steam finishes, in FretDesk choose <b>File → Open installed bindings</b>. FretDesk saves the clean original automatically for supported build 27266962.</li></ol></details>
+<details><summary>What does Restore Defaults do?</summary><p>It restores the original Steam keyboard, gamepad, and instrument bindings, including both fret rows. Quit Stage Tour first. FretDesk keeps the verified original in <code>%LOCALAPPDATA%\Stage Tour Keybind Editor\27266962</code>.</p></details>
+<div id="manual"><label class="file">Open a file for manual editing<input id="file" type="file" accept=".bundle"></label></div></details>
+<p id="status" class="status" role="status"></p></section>
+<section class="panel" id="editor" hidden><div class="bar"><h2>Bindings</h2><div class="controls"><button id="restore">Restore Defaults</button><button class="primary" id="install">Install changes</button></div><button hidden class="primary" id="download" disabled>Download edited bundle</button></div>
+<div class="controls"><label>Controller profile<select id="profile"></select></label></div>
+<div id="scopeTabs" role="tablist" aria-label="Binding type">
+<button id="menuTab" role="tab" aria-controls="bindingsPanel" aria-selected="true">Menu</button>
+<button id="gameplayTab" role="tab" aria-controls="bindingsPanel" aria-selected="false" tabindex="-1">Gameplay</button>
+</div>
+<div id="bindingsPanel" role="tabpanel" aria-labelledby="menuTab">
+<p id="scopeHelp"></p><div class="controls"><label id="modeLabel">Song mode<select id="group"></select></label>
+<label>Find an action<input id="search" placeholder="e.g. green" type="search"></label></div>
+<h3 id="context"></h3>
+<div id="soloBox"><label class="switch"><input id="solo" type="checkbox"><b>Solo frets · all supported guitars</b><span id="soloState"></span></label><small>Map the five small frets to the matching colors in this group only.</small></div>
+<p id="changes" aria-live="polite"></p><div class="headrow" aria-hidden="true"><span>Game action</span><span>Current binding</span><span>New binding</span><span></span></div><div id="rows"></div></div></section>
+<dialog id="dialog" aria-labelledby="recordState" aria-describedby="editMsg"><small id="actionMap"></small> <small id="title"></small>
+<div id="recordBox"><h2 id="recordState" tabindex="-1"></h2><p id="editMsg" role="status"></p>
+<div id="monitor" role="status" oncontextmenu="event.preventDefault()" onauxclick="event.preventDefault()"><small id="deviceName"></small><b id="inputSignal"></b><small id="mouseHint" hidden>For a mouse button, click here.</small></div>
+</div>
+<details id="options"><summary>More options</summary>
+<button id="stopRecord" hidden>Pause recording</button> <button id="enableMidi" hidden>Enable MIDI</button>
+<div class="pair"><div><small>Before this edit</small><p id="currentValue"></p></div><div><small>After this edit</small><p id="draftValue"></p></div></div>
+<label id="targetLabel">Button to edit<select id="target"></select><small>The other buttons will still work.</small></label>
+<div id="slots"><details id="manualChoice"><summary>Pick a button from a list</summary><label>Button name<select id="choice"></select></label></details>
+<details id="advanced"><summary>More binding options</summary>
+<p>Add a second way to trigger this action, or remove the selected button.</p>
+<div class="controls"><button id="add">Add another button</button><button id="remove">Remove selected button</button><button id="revert">Reset this action</button></div>
+<details id="pathDetails"><summary>Edit the Unity control path</summary><label>Game input identifier<input id="exact" spellcheck="false"></label></details></details></div>
+</details>
+<div class="controls dialogfoot"><button id="recordAgain" hidden>Rebind</button><button id="cancel">Cancel</button><button class="primary" id="apply">Save</button></div></dialog>
+<datalist id="paths"></datalist></main><aside id="installNotice" aria-label="Installation" hidden><progress id="installProgress" aria-label="Installation in progress"></progress><span id="installNoticeText" role="status"></span><button id="dismissInstall" aria-label="Dismiss installation message">Dismiss</button></aside>
+<script>
+const CATALOG={
+  "groupb_assets_all_db895c31da3b6f92de335525be40dda0.bundle": {
+    "cab": "CAB-07b6bdf4acb2b287c6652ae78d3d21c0",
+    "assets": [
+      {
+        "name": "MidiDevice.Keyboard",
+        "group": "MidiDevice.3-Keyboard",
+        "table": 254308,
+        "id": "-8724197815531241171",
+        "type": 11
+      },
+      {
+        "name": "Keyboard.KeyJam",
+        "group": "Keyboard.2-KeyJam",
+        "table": 258220,
+        "id": "-5682373442559500178",
+        "type": 11
+      },
+      {
+        "name": "FiveFretGuitar.Default",
+        "group": "FiveFretGuitar.Default",
+        "table": 258700,
+        "id": "-5194181466484951964",
+        "type": 11
+      },
+      {
+        "name": "FourLaneDrums.Default",
+        "group": "FourLaneDrums.Default",
+        "table": 261844,
+        "id": "-2882596430774488632",
+        "type": 11
+      },
+      {
+        "name": "MidiDevice.Drumkit.Default",
+        "group": "MidiDevice.1-Drumkit.Default",
+        "table": 265996,
+        "id": "141833577556306238",
+        "type": 11
+      },
+      {
+        "name": "Keyboard.Default",
+        "group": "Keyboard.1-Default",
+        "table": 267484,
+        "id": "1246410110297408791",
+        "type": 11
+      },
+      {
+        "name": "MidiDevice.Drumkit.SwappedCymbals",
+        "group": "MidiDevice.2-Drumkit.SwappedCymbals",
+        "table": 270196,
+        "id": "3420570547629668139",
+        "type": 11
+      }
+    ]
+  },
+  "pcgroupb_assets_all_a2ad048c36aeadc8c10048cc789fa008.bundle": {
+    "cab": "CAB-f2212b0d0d50c08b2f9a0ee4aef4e640",
+    "assets": [
+      {
+        "name": "Gamepad.Controller.Default",
+        "group": "Gamepad.1-Controller.Default",
+        "table": 2532,
+        "id": "-1298270413212855233",
+        "type": 0
+      },
+      {
+        "name": "Gamepad.Controller.Shoulders",
+        "group": "Gamepad.4-Controller.Shoulders",
+        "table": 2580,
+        "id": "1753995105703625317",
+        "type": 0
+      },
+      {
+        "name": "Gamepad.OtherGuitar",
+        "group": "Gamepad.5-OtherGuitar",
+        "table": 2604,
+        "id": "3490791599971034198",
+        "type": 0
+      },
+      {
+        "name": "Gamepad.RoGuitar",
+        "group": "Gamepad.2-RoGuitar",
+        "table": 2628,
+        "id": "6416968703406481196",
+        "type": 0
+      }
+    ]
+  }
+};
+const DEMO={"instruments":[{"Version":1,"Schemes":[{"DisplayName":"MidiDevice.Keyboard","GroupName":"MidiDevice.3-Keyboard","DevicePath":"<MidiDevice>","LeftySwapsHatDirections":false,"GuitarOrdering":1,"DrumsOrdering":3,"GamepadOrdering":2,"VocalsOrdering":4,"Bindings":{"Menu/Green":["<MidiDevice>/note000","<MidiDevice>/note012","<MidiDevice>/note024","<MidiDevice>/note036","<MidiDevice>/note048","<MidiDevice>/note060","<MidiDevice>/note072","<MidiDevice>/note084","<MidiDevice>/note096","<MidiDevice>/note108","<MidiDevice>/note120"],"Menu/Red":["<MidiDevice>/note002","<MidiDevice>/note014","<MidiDevice>/note026","<MidiDevice>/note038","<MidiDevice>/note050","<MidiDevice>/note062","<MidiDevice>/note074","<MidiDevice>/note086","<MidiDevice>/note098","<MidiDevice>/note110","<MidiDevice>/note122"],"Menu/Yellow":["<MidiDevice>/note004","<MidiDevice>/note016","<MidiDevice>/note028","<MidiDevice>/note040","<MidiDevice>/note052","<MidiDevice>/note064","<MidiDevice>/note076","<MidiDevice>/note088","<MidiDevice>/note100","<MidiDevice>/note112","<MidiDevice>/note124"],"Menu/Blue":["<MidiDevice>/note005","<MidiDevice>/note017","<MidiDevice>/note029","<MidiDevice>/note041","<MidiDevice>/note053","<MidiDevice>/note065","<MidiDevice>/note077","<MidiDevice>/note089","<MidiDevice>/note101","<MidiDevice>/note113","<MidiDevice>/note125"],"Menu/Orange":["<MidiDevice>/note007","<MidiDevice>/note019","<MidiDevice>/note031","<MidiDevice>/note043","<MidiDevice>/note055","<MidiDevice>/note067","<MidiDevice>/note079","<MidiDevice>/note091","<MidiDevice>/note103","<MidiDevice>/note115","<MidiDevice>/note127"],"FiveFretGuitar/Green":["<MidiDevice>/note000","<MidiDevice>/note012","<MidiDevice>/note024","<MidiDevice>/note036","<MidiDevice>/note048","<MidiDevice>/note060","<MidiDevice>/note072","<MidiDevice>/note084","<MidiDevice>/note096","<MidiDevice>/note108","<MidiDevice>/note120"],"FiveFretGuitar/Red":["<MidiDevice>/note002","<MidiDevice>/note014","<MidiDevice>/note026","<MidiDevice>/note038","<MidiDevice>/note050","<MidiDevice>/note062","<MidiDevice>/note074","<MidiDevice>/note086","<MidiDevice>/note098","<MidiDevice>/note110","<MidiDevice>/note122"],"FiveFretGuitar/Yellow":["<MidiDevice>/note004","<MidiDevice>/note016","<MidiDevice>/note028","<MidiDevice>/note040","<MidiDevice>/note052","<MidiDevice>/note064","<MidiDevice>/note076","<MidiDevice>/note088","<MidiDevice>/note100","<MidiDevice>/note112","<MidiDevice>/note124"],"FiveFretGuitar/Blue":["<MidiDevice>/note005","<MidiDevice>/note017","<MidiDevice>/note029","<MidiDevice>/note041","<MidiDevice>/note053","<MidiDevice>/note065","<MidiDevice>/note077","<MidiDevice>/note089","<MidiDevice>/note101","<MidiDevice>/note113","<MidiDevice>/note125"],"FiveFretGuitar/Orange":["<MidiDevice>/note007","<MidiDevice>/note019","<MidiDevice>/note031","<MidiDevice>/note043","<MidiDevice>/note055","<MidiDevice>/note067","<MidiDevice>/note079","<MidiDevice>/note091","<MidiDevice>/note103","<MidiDevice>/note115","<MidiDevice>/note127"],"FiveFretGuitar/Whammy":["<MidiDevice>/pitchBend"],"FourLaneGamepad/Lane1":["<MidiDevice>/note000","<MidiDevice>/note012","<MidiDevice>/note024","<MidiDevice>/note036","<MidiDevice>/note048","<MidiDevice>/note060","<MidiDevice>/note072","<MidiDevice>/note084","<MidiDevice>/note096","<MidiDevice>/note108","<MidiDevice>/note120"],"FourLaneGamepad/Lane2":["<MidiDevice>/note002","<MidiDevice>/note014","<MidiDevice>/note026","<MidiDevice>/note038","<MidiDevice>/note050","<MidiDevice>/note062","<MidiDevice>/note074","<MidiDevice>/note086","<MidiDevice>/note098","<MidiDevice>/note110","<MidiDevice>/note122"],"FourLaneGamepad/Lane3":["<MidiDevice>/note004","<MidiDevice>/note016","<MidiDevice>/note028","<MidiDevice>/note040","<MidiDevice>/note052","<MidiDevice>/note064","<MidiDevice>/note076","<MidiDevice>/note088","<MidiDevice>/note100","<MidiDevice>/note112","<MidiDevice>/note124"],"FourLaneGamepad/Lane4":["<MidiDevice>/note005","<MidiDevice>/note017","<MidiDevice>/note029","<MidiDevice>/note041","<MidiDevice>/note053","<MidiDevice>/note065","<MidiDevice>/note077","<MidiDevice>/note089","<MidiDevice>/note101","<MidiDevice>/note113","<MidiDevice>/note125"],"FiveLaneGamepad/Lane1":["<MidiDevice>/note000","<MidiDevice>/note012","<MidiDevice>/note024","<MidiDevice>/note036","<MidiDevice>/note048","<MidiDevice>/note060","<MidiDevice>/note072","<MidiDevice>/note084","<MidiDevice>/note096","<MidiDevice>/note108","<MidiDevice>/note120"],"FiveLaneGamepad/Lane2":["<MidiDevice>/note002","<MidiDevice>/note014","<MidiDevice>/note026","<MidiDevice>/note038","<MidiDevice>/note050","<MidiDevice>/note062","<MidiDevice>/note074","<MidiDevice>/note086","<MidiDevice>/note098","<MidiDevice>/note110","<MidiDevice>/note122"],"FiveLaneGamepad/Lane3":["<MidiDevice>/note004","<MidiDevice>/note016","<MidiDevice>/note028","<MidiDevice>/note040","<MidiDevice>/note052","<MidiDevice>/note064","<MidiDevice>/note076","<MidiDevice>/note088","<MidiDevice>/note100","<MidiDevice>/note112","<MidiDevice>/note124"],"FiveLaneGamepad/Lane4":["<MidiDevice>/note005","<MidiDevice>/note017","<MidiDevice>/note029","<MidiDevice>/note041","<MidiDevice>/note053","<MidiDevice>/note065","<MidiDevice>/note077","<MidiDevice>/note089","<MidiDevice>/note101","<MidiDevice>/note113","<MidiDevice>/note125"],"FiveLaneGamepad/Lane5":["<MidiDevice>/note007","<MidiDevice>/note019","<MidiDevice>/note031","<MidiDevice>/note043","<MidiDevice>/note055","<MidiDevice>/note067","<MidiDevice>/note079","<MidiDevice>/note091","<MidiDevice>/note103","<MidiDevice>/note115","<MidiDevice>/note127"]}}]},{"Version":1,"Schemes":[{"DisplayName":"Keyboard.KeyJam","GroupName":"Keyboard.2-KeyJam","DevicePath":"<Keyboard>","LeftySwapsHatDirections":false,"GuitarOrdering":1,"DrumsOrdering":4,"GamepadOrdering":3,"VocalsOrdering":2,"Bindings":{"Menu/Green":["<Keyboard>/1","<Keyboard>/enter"],"Menu/Red":["<Keyboard>/2","<Keyboard>/f"],"Menu/Yellow":["<Keyboard>/3","<Keyboard>/e"],"Menu/Blue":["<Keyboard>/4","<Keyboard>/r"],"Menu/Orange":["<Keyboard>/5"],"Menu/Start":["<Keyboard>/escape"],"Menu/Select":["<Keyboard>/pageDown"],"Menu/Up":["<Keyboard>/rightShift","<Keyboard>/upArrow","<Keyboard>/w"],"Menu/Down":["<Keyboard>/rightCtrl","<Keyboard>/downArrow","<Keyboard>/s"],"Menu/Left":["<Keyboard>/leftArrow","<Keyboard>/a"],"Menu/Right":["<Keyboard>/rightArrow","<Keyboard>/d"],"Menu/JumpUp":["<Keyboard>/l"],"Menu/JumpDown":["<Keyboard>/m"],"FiveFretGuitar/Green":["<Keyboard>/1"],"FiveFretGuitar/Red":["<Keyboard>/2"],"FiveFretGuitar/Yellow":["<Keyboard>/3"],"FiveFretGuitar/Blue":["<Keyboard>/4"],"FiveFretGuitar/Orange":["<Keyboard>/5"],"FiveFretGuitar/StrumUp":["<Keyboard>/rightShift"],"FiveFretGuitar/StrumDown":["<Keyboard>/rightCtrl"],"FiveFretGuitar/Power":["<Keyboard>/pageDown"],"FiveFretGuitar/Whammy":["<Keyboard>/slash"],"FiveFretGuitar/SpeedUp":["<Keyboard>/rightArrow"],"FiveFretGuitar/SpeedDown":["<Keyboard>/leftArrow"],"FiveFretGuitar/ResetSection":["<Keyboard>/pageDown"],"Vocals/Power":["<Keyboard>/pageDown"],"Vocals/SpeedUp":["<Keyboard>/rightArrow"],"Vocals/SpeedDown":["<Keyboard>/leftArrow"],"Vocals/ResetSection":["<Keyboard>/pageDown"]}}]},{"Version":1,"Schemes":[{"DisplayName":"FiveFretGuitar.Default","GroupName":"FiveFretGuitar.Default","DevicePath":"<FiveFretGuitar>","LeftySwapsHatDirections":true,"GuitarOrdering":1,"DrumsOrdering":4,"GamepadOrdering":2,"VocalsOrdering":3,"Bindings":{"Menu/Green":["<FiveFretGuitar>/greenFret"],"Menu/Red":["<FiveFretGuitar>/redFret"],"Menu/Yellow":["<FiveFretGuitar>/yellowFret"],"Menu/Blue":["<FiveFretGuitar>/blueFret"],"Menu/Orange":["<FiveFretGuitar>/orangeFret"],"Menu/Start":["<FiveFretGuitar>/start"],"Menu/Select":["<FiveFretGuitar>/select"],"Menu/Up":["<FiveFretGuitar>/dpad/up","<RiffmasterGuitar>/leftStick/up"],"Menu/Down":["<FiveFretGuitar>/dpad/down","<RiffmasterGuitar>/leftStick/down"],"Menu/Left":["<FiveFretGuitar>/dpad/left","<RiffmasterGuitar>/leftStick/left"],"Menu/Right":["<FiveFretGuitar>/dpad/right","<RiffmasterGuitar>/leftStick/right"],"FiveFretGuitar/Green":["<FiveFretGuitar>/greenFret"],"FiveFretGuitar/Red":["<FiveFretGuitar>/redFret"],"FiveFretGuitar/Yellow":["<FiveFretGuitar>/yellowFret"],"FiveFretGuitar/Blue":["<FiveFretGuitar>/blueFret"],"FiveFretGuitar/Orange":["<FiveFretGuitar>/orangeFret"],"FiveFretGuitar/StrumUp":["<FiveFretGuitar>/dpad/up"],"FiveFretGuitar/StrumDown":["<FiveFretGuitar>/dpad/down"],"FiveFretGuitar/Power":["<FiveFretGuitar>/select","<FiveFretGuitar>/dpad/left"],"FiveFretGuitar/Tilt":[{"Path":"<FiveFretGuitar>/tilt","Processors":"AbsoluteValue"}],"FiveFretGuitar/Whammy":["<FiveFretGuitar>/whammy"],"FiveFretGuitar/SpeedUp":["<FiveFretGuitar>/dpad/right","<RiffmasterGuitar>/leftStick/right"],"FiveFretGuitar/SpeedDown":["<FiveFretGuitar>/dpad/left","<RiffmasterGuitar>/leftStick/left"],"FiveFretGuitar/ResetSection":["<FiveFretGuitar>/select"],"Vocals/Power":["<FiveFretGuitar>/select","<FiveFretGuitar>/dpad/left"],"Vocals/SpeedUp":["<FiveFretGuitar>/dpad/right","<RiffmasterGuitar>/leftStick/right"],"Vocals/SpeedDown":["<FiveFretGuitar>/dpad/left","<RiffmasterGuitar>/leftStick/left"],"Vocals/ResetSection":["<FiveFretGuitar>/select"]}}]},{"Version":1,"Schemes":[{"DisplayName":"FourLaneDrums.Default","GroupName":"FourLaneDrums.Default","DevicePath":"<FourLaneDrumkit>","LeftySwapsHatDirections":true,"GuitarOrdering":4,"DrumsOrdering":1,"GamepadOrdering":3,"VocalsOrdering":2,"Bindings":{"Menu/Green":["<FourLaneDrumkit>/greenPad","<FourLaneDrumkit>/greenCymbal","<FourLaneDrumkit>/buttonSouth"],"Menu/Red":["<FourLaneDrumkit>/redPad","<FourLaneDrumkit>/buttonEast"],"Menu/Yellow":["<FourLaneDrumkit>/yellowCymbal","<FourLaneDrumkit>/buttonNorth"],"Menu/Blue":["<FourLaneDrumkit>/blueCymbal","<FourLaneDrumkit>/buttonWest"],"Menu/Orange":["<FourLaneDrumkit>/kick1","<FourLaneDrumkit>/kick2"],"Menu/Start":["<FourLaneDrumkit>/start"],"Menu/Select":["<FourLaneDrumkit>/select"],"Menu/Up":["<FourLaneDrumkit>/dpad/up","<FourLaneDrumkit>/yellowPad"],"Menu/Down":["<FourLaneDrumkit>/dpad/down","<FourLaneDrumkit>/bluePad"],"Menu/Left":["<FourLaneDrumkit>/dpad/left"],"Menu/Right":["<FourLaneDrumkit>/dpad/right"],"FourLaneDrums/RedPad":["<FourLaneDrumkit>/redPad"],"FourLaneDrums/YellowPad":["<FourLaneDrumkit>/yellowPad"],"FourLaneDrums/BluePad":["<FourLaneDrumkit>/bluePad"],"FourLaneDrums/GreenPad":["<FourLaneDrumkit>/greenPad"],"FourLaneDrums/YellowCymbal":["<FourLaneDrumkit>/yellowCymbal"],"FourLaneDrums/BlueCymbal":["<FourLaneDrumkit>/blueCymbal"],"FourLaneDrums/GreenCymbal":["<FourLaneDrumkit>/greenCymbal"],"FourLaneDrums/Kick":["<FourLaneDrumkit>/kick1","<FourLaneDrumkit>/kick2"],"FourLaneDrums/SpeedUp":["<FourLaneDrumkit>/dpad/right"],"FourLaneDrums/SpeedDown":["<FourLaneDrumkit>/dpad/left"],"FourLaneDrums/ResetSection":["<FourLaneDrumkit>/select"],"Vocals/Power":["<FourLaneDrumkit>/select"],"Vocals/SpeedUp":["<FourLaneDrumkit>/dpad/right"],"Vocals/SpeedDown":["<FourLaneDrumkit>/dpad/left"],"Vocals/ResetSection":["<FourLaneDrumkit>/select"]}}]},{"Version":1,"Schemes":[{"DisplayName":"MidiDevice.Drumkit.Default","GroupName":"MidiDevice.1-Drumkit.Default","DevicePath":"<MidiDevice>","LeftySwapsHatDirections":true,"GuitarOrdering":4,"DrumsOrdering":1,"GamepadOrdering":3,"VocalsOrdering":2,"Bindings":{"Menu/Green":["<MidiDevice>/note041","<MidiDevice>/note043","<MidiDevice>/note051","<MidiDevice>/note053","<MidiDevice>/note056","<MidiDevice>/note059"],"Menu/Red":["<MidiDevice>/note031","<MidiDevice>/note034","<MidiDevice>/note037","<MidiDevice>/note038","<MidiDevice>/note039","<MidiDevice>/note040"],"Menu/Yellow":["<MidiDevice>/note022","<MidiDevice>/note026","<MidiDevice>/note042","<MidiDevice>/note046","<MidiDevice>/note054"],"Menu/Blue":["<MidiDevice>/note049","<MidiDevice>/note052","<MidiDevice>/note055","<MidiDevice>/note057"],"Menu/Orange":["<MidiDevice>/note033","<MidiDevice>/note035","<MidiDevice>/note036","<MidiDevice>/note044"],"Menu/Up":["<MidiDevice>/note048","<MidiDevice>/note050"],"Menu/Down":["<MidiDevice>/note045","<MidiDevice>/note047"],"FourLaneDrums/RedPad":["<MidiDevice>/note031","<MidiDevice>/note034","<MidiDevice>/note037","<MidiDevice>/note038","<MidiDevice>/note039","<MidiDevice>/note040"],"FourLaneDrums/YellowPad":["<MidiDevice>/note048","<MidiDevice>/note050"],"FourLaneDrums/BluePad":["<MidiDevice>/note045","<MidiDevice>/note047"],"FourLaneDrums/GreenPad":["<MidiDevice>/note041","<MidiDevice>/note043"],"FourLaneDrums/YellowCymbal":["<MidiDevice>/note022","<MidiDevice>/note026","<MidiDevice>/note042","<MidiDevice>/note046","<MidiDevice>/note054"],"FourLaneDrums/BlueCymbal":["<MidiDevice>/note049","<MidiDevice>/note052","<MidiDevice>/note055","<MidiDevice>/note057"],"FourLaneDrums/GreenCymbal":["<MidiDevice>/note051","<MidiDevice>/note053","<MidiDevice>/note056","<MidiDevice>/note059"],"FourLaneDrums/Kick":["<MidiDevice>/note033","<MidiDevice>/note035","<MidiDevice>/note036","<MidiDevice>/note044"]}}]},{"Version":1,"Schemes":[{"DisplayName":"Keyboard.Default","GroupName":"Keyboard.1-Default","DevicePath":"<Keyboard>","LeftySwapsHatDirections":false,"GuitarOrdering":1,"DrumsOrdering":4,"GamepadOrdering":3,"VocalsOrdering":2,"Bindings":{"Menu/Green":["<Keyboard>/1","<Keyboard>/enter"],"Menu/Red":["<Keyboard>/2"],"Menu/Yellow":["<Keyboard>/3"],"Menu/Blue":["<Keyboard>/4"],"Menu/Orange":["<Keyboard>/5"],"Menu/Start":["<Keyboard>/tab","<Keyboard>/escape"],"Menu/Select":["<Keyboard>/backspace"],"Menu/Up":["<Keyboard>/upArrow","<Keyboard>/w","<Keyboard>/rightShift"],"Menu/Down":["<Keyboard>/downArrow","<Keyboard>/s","<Keyboard>/rightCtrl"],"Menu/Left":["<Keyboard>/leftArrow","<Keyboard>/a"],"Menu/Right":["<Keyboard>/rightArrow","<Keyboard>/d"],"Menu/JumpUp":["<Keyboard>/pageUp"],"Menu/JumpDown":["<Keyboard>/pageDown"],"Menu/JumpStart":["<Keyboard>/home"],"Menu/JumpEnd":["<Keyboard>/end"],"Menu/HoldToJump":["<Keyboard>/alt"],"FiveFretGuitar/Green":["<Keyboard>/1"],"FiveFretGuitar/Red":["<Keyboard>/2"],"FiveFretGuitar/Yellow":["<Keyboard>/3"],"FiveFretGuitar/Blue":["<Keyboard>/4"],"FiveFretGuitar/Orange":["<Keyboard>/5"],"FiveFretGuitar/StrumUp":["<Keyboard>/rightShift"],"FiveFretGuitar/StrumDown":["<Keyboard>/rightCtrl","<Keyboard>/enter"],"FiveFretGuitar/Power":["<Keyboard>/backspace","<Keyboard>/pageDown"],"FiveFretGuitar/Whammy":["<Keyboard>/slash","<Keyboard>/semicolon"],"FiveFretGuitar/SpeedUp":["<Keyboard>/rightArrow"],"FiveFretGuitar/SpeedDown":["<Keyboard>/leftArrow"],"FiveFretGuitar/ResetSection":["<Keyboard>/backspace"],"FourLaneDrums/RedPad":["<Keyboard>/a","<Keyboard>/j"],"FourLaneDrums/YellowPad":["<Keyboard>/s","<Keyboard>/k"],"FourLaneDrums/BluePad":["<Keyboard>/d","<Keyboard>/l"],"FourLaneDrums/GreenPad":["<Keyboard>/f","<Keyboard>/semicolon"],"FourLaneDrums/YellowCymbal":["<Keyboard>/w","<Keyboard>/i"],"FourLaneDrums/BlueCymbal":["<Keyboard>/e","<Keyboard>/o"],"FourLaneDrums/GreenCymbal":["<Keyboard>/r","<Keyboard>/q","<Keyboard>/p","<Keyboard>/u"],"FourLaneDrums/Kick":["<Keyboard>/space","<Keyboard>/z","<Keyboard>/x","<Keyboard>/c","<Keyboard>/v","<Keyboard>/b","<Keyboard>/n","<Keyboard>/m","<Keyboard>/comma","<Keyboard>/period","<Keyboard>/slash","<Keyboard>/g","<Keyboard>/h","<Keyboard>/leftShift","<Keyboard>/rightShift"],"FourLaneDrums/SpeedUp":["<Keyboard>/rightArrow"],"FourLaneDrums/SpeedDown":["<Keyboard>/leftArrow"],"FourLaneDrums/ResetSection":["<Keyboard>/backslash"],"FourLaneGamepad/Lane1":["<Keyboard>/d","<Keyboard>/1"],"FourLaneGamepad/Lane2":["<Keyboard>/f","<Keyboard>/2"],"FourLaneGamepad/Lane3":["<Keyboard>/j","<Keyboard>/3"],"FourLaneGamepad/Lane4":["<Keyboard>/k","<Keyboard>/4"],"FourLaneGamepad/Power":["<Keyboard>/backslash","<Keyboard>/space"],"FourLaneGamepad/SpeedUp":["<Keyboard>/rightArrow"],"FourLaneGamepad/SpeedDown":["<Keyboard>/leftArrow"],"FourLaneGamepad/ResetSection":["<Keyboard>/backslash"],"FiveLaneGamepad/Lane1":["<Keyboard>/s","<Keyboard>/1"],"FiveLaneGamepad/Lane2":["<Keyboard>/d","<Keyboard>/2"],"FiveLaneGamepad/Lane3":["<Keyboard>/f","<Keyboard>/3"],"FiveLaneGamepad/Lane3Alt":["<Keyboard>/j"],"FiveLaneGamepad/Lane4":["<Keyboard>/k","<Keyboard>/4"],"FiveLaneGamepad/Lane5":["<Keyboard>/l","<Keyboard>/5"],"FiveLaneGamepad/Power":["<Keyboard>/space","<Keyboard>/backslash"],"FiveLaneGamepad/SpeedUp":["<Keyboard>/rightArrow"],"FiveLaneGamepad/SpeedDown":["<Keyboard>/leftArrow"],"FiveLaneGamepad/ResetSection":["<Keyboard>/backslash"],"Vocals/Power":["<Keyboard>/space","<Keyboard>/backslash"],"Vocals/SpeedUp":["<Keyboard>/rightArrow"],"Vocals/SpeedDown":["<Keyboard>/leftArrow"],"Vocals/ResetSection":["<Keyboard>/backslash"],"NjConsole/ToggleVisibility":["<Keyboard>/backquote"]}}]},{"Version":1,"Schemes":[{"DisplayName":"MidiDevice.Drumkit.SwappedCymbals","GroupName":"MidiDevice.2-Drumkit.SwappedCymbals","DevicePath":"<MidiDevice>","LeftySwapsHatDirections":true,"GuitarOrdering":4,"DrumsOrdering":1,"GamepadOrdering":3,"VocalsOrdering":2,"Bindings":{"Menu/Green":["<MidiDevice>/note041","<MidiDevice>/note043","<MidiDevice>/note049","<MidiDevice>/note052","<MidiDevice>/note055","<MidiDevice>/note057"],"Menu/Red":["<MidiDevice>/note031","<MidiDevice>/note034","<MidiDevice>/note037","<MidiDevice>/note038","<MidiDevice>/note039","<MidiDevice>/note040"],"Menu/Yellow":["<MidiDevice>/note022","<MidiDevice>/note026","<MidiDevice>/note042","<MidiDevice>/note046","<MidiDevice>/note054"],"Menu/Blue":["<MidiDevice>/note051","<MidiDevice>/note053","<MidiDevice>/note056","<MidiDevice>/note059"],"Menu/Orange":["<MidiDevice>/note033","<MidiDevice>/note035","<MidiDevice>/note036","<MidiDevice>/note044"],"Menu/Up":["<MidiDevice>/note048","<MidiDevice>/note050"],"Menu/Down":["<MidiDevice>/note045","<MidiDevice>/note047"],"FourLaneDrums/RedPad":["<MidiDevice>/note031","<MidiDevice>/note034","<MidiDevice>/note037","<MidiDevice>/note038","<MidiDevice>/note039","<MidiDevice>/note040"],"FourLaneDrums/YellowPad":["<MidiDevice>/note048","<MidiDevice>/note050"],"FourLaneDrums/BluePad":["<MidiDevice>/note045","<MidiDevice>/note047"],"FourLaneDrums/GreenPad":["<MidiDevice>/note041","<MidiDevice>/note043"],"FourLaneDrums/YellowCymbal":["<MidiDevice>/note022","<MidiDevice>/note026","<MidiDevice>/note042","<MidiDevice>/note046","<MidiDevice>/note054"],"FourLaneDrums/BlueCymbal":["<MidiDevice>/note051","<MidiDevice>/note053","<MidiDevice>/note056","<MidiDevice>/note059"],"FourLaneDrums/GreenCymbal":["<MidiDevice>/note049","<MidiDevice>/note052","<MidiDevice>/note055","<MidiDevice>/note057"],"FourLaneDrums/Kick":["<MidiDevice>/note033","<MidiDevice>/note035","<MidiDevice>/note036","<MidiDevice>/note044"]}}]}],"gamepads":[{"Version":1,"Schemes":[{"DisplayName":"Gamepad.Controller.Default","GroupName":"Gamepad.1-Controller.Default","DevicePath":"<Gamepad>","LeftySwapsHatDirections":false,"GuitarOrdering":3,"DrumsOrdering":4,"GamepadOrdering":2,"VocalsOrdering":1,"Bindings":{"Menu/Green":["<Gamepad>/buttonSouth"],"Menu/Red":["<Gamepad>/buttonEast"],"Menu/Yellow":["<Gamepad>/buttonNorth"],"Menu/Blue":["<Gamepad>/buttonWest"],"Menu/Orange":["<Gamepad>/rightShoulder"],"Menu/Start":["<Gamepad>/start"],"Menu/Select":["<Gamepad>/select"],"Menu/Up":["<Gamepad>/dpad/up","<Gamepad>/leftStick/up"],"Menu/Down":["<Gamepad>/dpad/down","<Gamepad>/leftStick/down"],"Menu/Left":["<Gamepad>/dpad/left","<Gamepad>/leftStick/left"],"Menu/Right":["<Gamepad>/dpad/right","<Gamepad>/leftStick/right"],"Menu/JumpUp":["<Gamepad>/leftTrigger"],"Menu/JumpDown":["<Gamepad>/rightTrigger"],"FourLaneDrums/RedPad":["<Gamepad>/dpad/down","<Gamepad>/buttonSouth"],"FourLaneDrums/YellowPad":["<Gamepad>/dpad/right","<Gamepad>/buttonWest"],"FourLaneDrums/BluePad":["<Gamepad>/dpad/up","<Gamepad>/buttonNorth"],"FourLaneDrums/GreenPad":["<Gamepad>/dpad/left","<Gamepad>/buttonEast"],"FourLaneDrums/Kick":["<Gamepad>/leftShoulder","<Gamepad>/rightShoulder","<Gamepad>/leftTrigger","<Gamepad>/rightTrigger"],"FourLaneDrums/SpeedUp":["<Gamepad>/rightStickPress"],"FourLaneDrums/SpeedDown":["<Gamepad>/leftStickPress"],"FourLaneDrums/ResetSection":["<Gamepad>/select"],"FourLaneGamepad/Lane1":["<Gamepad>/dpad/left"],"FourLaneGamepad/Lane2":["<Gamepad>/dpad/up"],"FourLaneGamepad/Lane3":["<Gamepad>/buttonNorth"],"FourLaneGamepad/Lane4":["<Gamepad>/buttonEast"],"FourLaneGamepad/Power":["<Gamepad>/leftShoulder","<Gamepad>/rightShoulder",{"Path":"<Gamepad>/leftTrigger","Interactions":"Press(pressPoint=0.8)"},{"Path":"<Gamepad>/rightTrigger","Interactions":"Press(pressPoint=0.8)"},"<Gamepad>/select"],"FourLaneGamepad/SpeedUp":["<Gamepad>/rightShoulder"],"FourLaneGamepad/SpeedDown":["<Gamepad>/leftShoulder"],"FourLaneGamepad/ResetSection":["<Gamepad>/select"],"FiveLaneGamepad/Lane1":["<Gamepad>/dpad/left"],"FiveLaneGamepad/Lane2":["<Gamepad>/dpad/up"],"FiveLaneGamepad/Lane3":["<Gamepad>/dpad/right"],"FiveLaneGamepad/Lane3Alt":["<Gamepad>/buttonWest"],"FiveLaneGamepad/Lane4":["<Gamepad>/buttonNorth"],"FiveLaneGamepad/Lane5":["<Gamepad>/buttonEast"],"FiveLaneGamepad/Power":["<Gamepad>/leftShoulder","<Gamepad>/rightShoulder",{"Path":"<Gamepad>/leftTrigger","Interactions":"Press(pressPoint=0.8)"},{"Path":"<Gamepad>/rightTrigger","Interactions":"Press(pressPoint=0.8)"},"<Gamepad>/select"],"FiveLaneGamepad/SpeedUp":["<Gamepad>/rightShoulder"],"FiveLaneGamepad/SpeedDown":["<Gamepad>/leftShoulder"],"FiveLaneGamepad/ResetSection":["<Gamepad>/select"],"Vocals/Power":["<Gamepad>/rightTrigger","<Gamepad>/select"],"Vocals/SpeedUp":["<Gamepad>/dpad/right"],"Vocals/SpeedDown":["<Gamepad>/dpad/left"],"Vocals/ResetSection":["<Gamepad>/select"],"NjConsole/ToggleVisibility":[{"Name":"Two Modifiers","Path":"TwoModifiers(modifiersOrder=2)","IsComposite":true},{"Name":"modifier1","Path":"<Gamepad>/buttonNorth","IsPartOfComposite":true},{"Name":"modifier2","Path":"<Gamepad>/buttonSouth","IsPartOfComposite":true},{"Name":"binding","Path":"<Gamepad>/leftShoulder","IsPartOfComposite":true}]}}]},{"Version":1,"Schemes":[{"DisplayName":"Gamepad.Controller.Shoulders","GroupName":"Gamepad.4-Controller.Shoulders","DevicePath":"<Gamepad>","LeftySwapsHatDirections":false,"GuitarOrdering":3,"DrumsOrdering":4,"GamepadOrdering":2,"VocalsOrdering":1,"Bindings":{"Menu/Green":["<Gamepad>/buttonSouth"],"Menu/Red":["<Gamepad>/buttonEast"],"Menu/Yellow":["<Gamepad>/buttonNorth"],"Menu/Blue":["<Gamepad>/buttonWest"],"Menu/Orange":["<Gamepad>/rightShoulder"],"Menu/Start":["<Gamepad>/start"],"Menu/Select":["<Gamepad>/select"],"Menu/Up":["<Gamepad>/dpad/up","<Gamepad>/leftStick/up"],"Menu/Down":["<Gamepad>/dpad/down","<Gamepad>/leftStick/down"],"Menu/Left":["<Gamepad>/dpad/left","<Gamepad>/leftStick/left"],"Menu/Right":["<Gamepad>/dpad/right","<Gamepad>/leftStick/right"],"Menu/JumpUp":["<Gamepad>/leftTrigger"],"Menu/JumpDown":["<Gamepad>/rightTrigger"],"FourLaneDrums/RedPad":["<Gamepad>/dpad/down","<Gamepad>/buttonSouth"],"FourLaneDrums/YellowPad":["<Gamepad>/dpad/right","<Gamepad>/buttonWest"],"FourLaneDrums/BluePad":["<Gamepad>/dpad/up","<Gamepad>/buttonNorth"],"FourLaneDrums/GreenPad":["<Gamepad>/dpad/left","<Gamepad>/buttonEast"],"FourLaneDrums/Kick":["<Gamepad>/leftShoulder","<Gamepad>/rightShoulder","<Gamepad>/leftTrigger","<Gamepad>/rightTrigger"],"FourLaneDrums/SpeedUp":["<Gamepad>/rightStickPress"],"FourLaneDrums/SpeedDown":["<Gamepad>/leftStickPress"],"FourLaneDrums/ResetSection":["<Gamepad>/select"],"FourLaneGamepad/Lane1":["<Gamepad>/leftTrigger"],"FourLaneGamepad/Lane2":["<Gamepad>/leftShoulder"],"FourLaneGamepad/Lane3":["<Gamepad>/rightShoulder"],"FourLaneGamepad/Lane4":["<Gamepad>/rightTrigger"],"FourLaneGamepad/Power":["<Gamepad>/select"],"FourLaneGamepad/SpeedUp":["<Gamepad>/rightStickPress"],"FourLaneGamepad/SpeedDown":["<Gamepad>/leftStickPress"],"FourLaneGamepad/ResetSection":["<Gamepad>/select"],"FiveLaneGamepad/Lane1":["<Gamepad>/leftTrigger"],"FiveLaneGamepad/Lane2":["<Gamepad>/leftShoulder"],"FiveLaneGamepad/Lane3":["<Gamepad>/dpad/right"],"FiveLaneGamepad/Lane3Alt":["<Gamepad>/buttonWest"],"FiveLaneGamepad/Lane4":["<Gamepad>/rightShoulder"],"FiveLaneGamepad/Lane5":["<Gamepad>/rightTrigger"],"FiveLaneGamepad/Power":["<Gamepad>/select"],"FiveLaneGamepad/SpeedUp":["<Gamepad>/rightStickPress"],"FiveLaneGamepad/SpeedDown":["<Gamepad>/leftStickPress"],"FiveLaneGamepad/ResetSection":["<Gamepad>/select"],"Vocals/Power":["<Gamepad>/rightTrigger","<Gamepad>/select"],"Vocals/SpeedUp":["<Gamepad>/dpad/right"],"Vocals/SpeedDown":["<Gamepad>/dpad/left"],"Vocals/ResetSection":["<Gamepad>/select"],"NjConsole/ToggleVisibility":[{"Name":"Two Modifiers","Path":"TwoModifiers(modifiersOrder=2)","IsComposite":true},{"Name":"modifier1","Path":"<Gamepad>/buttonNorth","IsPartOfComposite":true},{"Name":"modifier2","Path":"<Gamepad>/buttonSouth","IsPartOfComposite":true},{"Name":"binding","Path":"<Gamepad>/leftShoulder","IsPartOfComposite":true}]}}]},{"Version":1,"Schemes":[{"DisplayName":"Gamepad.OtherGuitar","GroupName":"Gamepad.5-OtherGuitar","DevicePath":"<Gamepad>","LeftySwapsHatDirections":true,"GuitarOrdering":1,"DrumsOrdering":4,"GamepadOrdering":2,"VocalsOrdering":3,"Bindings":{"Menu/Green":["<Gamepad>/buttonSouth"],"Menu/Red":["<Gamepad>/buttonEast"],"Menu/Yellow":["<Gamepad>/buttonNorth"],"Menu/Blue":["<Gamepad>/buttonWest"],"Menu/Orange":["<Gamepad>/leftShoulder"],"Menu/Start":["<Gamepad>/start"],"Menu/Select":["<Gamepad>/select"],"Menu/Up":["<Gamepad>/dpad/up"],"Menu/Down":["<Gamepad>/dpad/down"],"Menu/Left":["<Gamepad>/dpad/left"],"Menu/Right":["<Gamepad>/dpad/right"],"FiveFretGuitar/Green":["<Gamepad>/buttonSouth"],"FiveFretGuitar/Red":["<Gamepad>/buttonEast"],"FiveFretGuitar/Yellow":["<Gamepad>/buttonNorth"],"FiveFretGuitar/Blue":["<Gamepad>/buttonWest"],"FiveFretGuitar/Orange":["<Gamepad>/leftShoulder"],"FiveFretGuitar/StrumUp":["<Gamepad>/dpad/up"],"FiveFretGuitar/StrumDown":["<Gamepad>/dpad/down"],"FiveFretGuitar/Power":["<Gamepad>/select","<Gamepad>/dpad/left"],"FiveFretGuitar/Tilt":[{"Path":"<Gamepad>/rightStick/y","Processors":"AbsoluteValue"}],"FiveFretGuitar/Whammy":[{"Path":"<Gamepad>/rightStick/x","Processors":"Normalize(min=-1,max=1,zero=-1)"}],"FiveFretGuitar/SpeedUp":["<Gamepad>/dpad/right"],"FiveFretGuitar/SpeedDown":["<Gamepad>/dpad/left"],"FiveFretGuitar/ResetSection":["<Gamepad>/select"],"Vocals/Power":["<Gamepad>/select","<Gamepad>/dpad/left"],"Vocals/SpeedUp":["<Gamepad>/dpad/right"],"Vocals/SpeedDown":["<Gamepad>/dpad/left"],"Vocals/ResetSection":["<Gamepad>/select"]}}]},{"Version":1,"Schemes":[{"DisplayName":"Gamepad.RoGuitar","GroupName":"Gamepad.2-RoGuitar","DevicePath":"<Gamepad>","LeftySwapsHatDirections":true,"GuitarOrdering":1,"DrumsOrdering":4,"GamepadOrdering":2,"VocalsOrdering":3,"Bindings":{"Menu/Green":["<Gamepad>/buttonSouth"],"Menu/Red":["<Gamepad>/buttonEast"],"Menu/Yellow":["<Gamepad>/buttonNorth"],"Menu/Blue":["<Gamepad>/buttonWest"],"Menu/Orange":["<Gamepad>/leftShoulder"],"Menu/Start":["<Gamepad>/start"],"Menu/Select":["<Gamepad>/select"],"Menu/Up":["<Gamepad>/dpad/up","<Gamepad>/leftStick/up"],"Menu/Down":["<Gamepad>/dpad/down","<Gamepad>/leftStick/down"],"Menu/Left":["<Gamepad>/dpad/left","<Gamepad>/leftStick/left"],"Menu/Right":["<Gamepad>/dpad/right","<Gamepad>/leftStick/right"],"FiveFretGuitar/Green":["<Gamepad>/buttonSouth"],"FiveFretGuitar/Red":["<Gamepad>/buttonEast"],"FiveFretGuitar/Yellow":["<Gamepad>/buttonNorth"],"FiveFretGuitar/Blue":["<Gamepad>/buttonWest"],"FiveFretGuitar/Orange":["<Gamepad>/leftShoulder"],"FiveFretGuitar/StrumUp":["<Gamepad>/dpad/up"],"FiveFretGuitar/StrumDown":["<Gamepad>/dpad/down"],"FiveFretGuitar/Power":["<Gamepad>/select"],"FiveFretGuitar/Tilt":["<Gamepad>/dpad/left"],"FiveFretGuitar/Whammy":["<Gamepad>/leftTrigger"],"FiveFretGuitar/SpeedUp":["<Gamepad>/leftStick/right"],"FiveFretGuitar/SpeedDown":["<Gamepad>/leftStick/left"],"FiveFretGuitar/ResetSection":["<Gamepad>/select"],"Vocals/Power":["<Gamepad>/select","<Gamepad>/dpad/left"],"Vocals/SpeedUp":["<Gamepad>/leftStick/right"],"Vocals/SpeedDown":["<Gamepad>/leftStick/left"],"Vocals/ResetSection":["<Gamepad>/select"]}}]}]};
+"use strict";
+const encoder = new TextEncoder(), decoder = new TextDecoder("utf-8", {fatal:true});
+const bytes = n => new Uint8Array(n);
+const view = a => new DataView(a.buffer, a.byteOffset, a.byteLength);
+const align = (v,n) => Math.ceil(v/n)*n;
+const cat = parts => { const a=bytes(parts.reduce((n,p)=>n+p.length,0)); let i=0; for(const p of parts){a.set(p,i); i+=p.length;} return a; };
+function check(ok,msg="Unsupported or damaged Stage Tour mapping bundle.") { if(!ok) throw Error(msg); }
+function textAt(data,pos) {
+  const end=data.indexOf(0,pos); check(end>=pos && end-pos<=256);
+  return [decoder.decode(data.subarray(pos,end)),end+1];
+}
+function inflate(src,size,mode) {
+  if(mode===0){check(src.length===size);return src;}
+  check(mode===2||mode===3);
+  const out=bytes(size); let p=0,i=0;
+  function length(n){if(n===15){let v;do{check(p<src.length);v=src[p++];n+=v;}while(v===255);}return n;}
+  while(p<src.length){
+    const tag=src[p++],lit=length(tag>>4);check(p+lit<=src.length && i+lit<=size);
+    out.set(src.subarray(p,p+lit),i);p+=lit;i+=lit;
+    if(p===src.length)break;
+    check(p+2<=src.length);const back=src[p]|src[p+1]<<8;p+=2;check(back>0&&back<=i);
+    const match=4+length(tag&15);check(i+match<=size);
+    for(let j=0;j<match;j++,i++)out[i]=out[i-back];
+  }
+  check(i===size);return out;
+}
+class Bundle {
+  constructor(data) {
+    this.data=data;const dv=view(data);let p;
+    let sig;[sig,p]=textAt(data,0);check(sig==="UnityFS" && dv.getUint32(p)>=7);p+=4;
+    [,p]=textAt(data,p);[,p]=textAt(data,p);this.headerAt=p;
+    check(Number(dv.getBigUint64(p))===data.length);
+    const packed=dv.getUint32(p+8), raw=dv.getUint32(p+12), flags=dv.getUint32(p+16);
+    check((flags&~63)===576 && raw<4e6);this.flags=flags;
+    this.headEnd=align(p+20,16);
+    const info=inflate(data.subarray(this.headEnd,this.headEnd+packed),raw,flags&63), t=view(info);
+    const n=t.getUint32(16);check(n>0 && n<=65536);
+    this.blocks=[];p=20;let offset=align(this.headEnd+packed,16), logical=0;
+    for(let i=0;i<n;i++,p+=10) {
+      const size=t.getUint32(p), stored=t.getUint32(p+4), flag=t.getUint16(p+8);
+      check(size>0&&size<=16*1024*1024&&stored>0&&offset+stored<=data.length);
+      this.blocks.push({size,stored,flag,offset,start:logical});offset+=stored;logical+=size;
+    }
+    check(offset===data.length);const nd=t.getUint32(p);p+=4;check(nd===1||nd===2);
+    this.dirs=[];
+    for(let i=0;i<nd;i++){
+      const start=Number(t.getBigUint64(p)),size=Number(t.getBigUint64(p+8)),flag=t.getUint32(p+16);
+      p+=20;let name;[name,p]=textAt(info,p);this.dirs.push({start,size,flag,name});
+    }
+    check(p===info.length && this.dirs[0].start===0 && this.dirs.at(-1).start+this.dirs.at(-1).size===logical);
+    const cab=this.dirs[0];if(nd===2) check(this.dirs[1].start===cab.size);
+    const entry=Object.entries(CATALOG).find(([,v])=>v.cab===cab.name);
+    check(entry,"This bundle is from a different build or contains no supported mapping profiles.");
+    [this.filename,this.spec]=entry;
+    const hdr=view(this.read(0,48));this.cabBase=Number(hdr.getBigUint64(32));
+    check(hdr.getUint32(8)>=22 && Number(hdr.getBigUint64(24))===cab.size && this.cabBase<cab.size);
+    this.profiles=this.spec.assets.map(spec=>this.profile(spec));
+  }
+  unpack(b){return b.raw??=inflate(this.data.subarray(b.offset,b.offset+b.stored),b.size,b.flag&63);}
+  read(start,len) {
+    check(Number.isSafeInteger(start) && start>=0 && len>=0 && len<=16*1024*1024);
+    const end=start+len,out=bytes(len);let copied=0;
+    for(const b of this.blocks){
+      if(b.start>=end)break; const lo=Math.max(start,b.start),hi=Math.min(end,b.start+b.size);
+      if(hi>lo){out.set(this.unpack(b).subarray(lo-b.start,hi-b.start),lo-start);copied+=hi-lo;}
+    }
+    check(copied===len);return out;
+  }
+  profile(spec) {
+    const meta=view(this.read(spec.table,24));check(meta.getBigInt64(0,true).toString()===spec.id && meta.getInt32(20,true)===spec.type);
+    const start=this.cabBase+Number(meta.getBigUint64(8,true)), size=meta.getUint32(16,true);
+    check(size<=1024*1024 && start+size<=this.dirs[0].size);
+    const obj=this.read(start,size), d=view(obj), nameSize=d.getUint32(0,true);
+    check(decoder.decode(obj.subarray(4,4+nameSize))===spec.name);
+    const lenAt=align(4+nameSize,4), capacity=d.getUint32(lenAt,true),textAt=lenAt+4;
+    check(align(textAt+capacity,4)===size);
+    const doc=JSON.parse(decoder.decode(obj.subarray(textAt,textAt+capacity)));
+    check(doc.Version===1 && doc.Schemes?.length===1 && doc.Schemes[0].GroupName===spec.group);
+    const before=JSON.stringify(doc);
+    return {spec,start,size,obj,capacity,textAt,lenAt,doc,before};
+  }
+  export() {
+    const edits=[], extra=[];const cab=this.dirs[0];let grown=0;
+    const put=(start,data)=>edits.push({start,data});
+    for(const q of this.profiles){
+      const json=JSON.stringify(q.doc);if(json===q.before)continue;
+      const script=cat([new Uint8Array([239,187,191]),encoder.encode(json)]);
+      if(script.length<=q.capacity){
+        const padded=bytes(q.capacity).fill(32);padded.set(script);put(q.start+q.textAt,padded);
+      }else{
+        const pad=align(cab.size+grown,8)-(cab.size+grown);
+        const obj=bytes(align(q.textAt+script.length,4));obj.set(q.obj.subarray(0,q.textAt));
+        view(obj).setUint32(q.lenAt,script.length,true);obj.set(script,q.textAt);
+        const table=bytes(12);view(table).setBigUint64(0,BigInt(cab.size+grown+pad-this.cabBase),true);
+        view(table).setUint32(8,obj.length,true);put(q.spec.table+8,table);
+        extra.push(bytes(pad),obj);grown+=pad+obj.length;
+      }
+    }
+    if(!edits.length)return new Blob([this.data]);
+    if(grown){const v=bytes(8);view(v).setBigUint64(0,BigInt(cab.size+grown));put(24,v);}
+    const out=[];
+    function rawBlock(data,baseFlag=0){if(data.length)out.push({size:data.length,data,flag:baseFlag&~63});}
+    const addExtra=()=>{const a=cat(extra);for(let i=0;i<a.length;i+=131072)rawBlock(a.subarray(i,i+131072));};
+    for(const b of this.blocks){
+      const changes=edits.filter(e=>e.start<b.start+b.size&&e.start+e.data.length>b.start);
+      const split=grown && b.start<cab.size && b.start+b.size>=cab.size;
+      if(!changes.length&&!split){out.push({size:b.size,flag:b.flag,data:this.data.subarray(b.offset,b.offset+b.stored)});continue;}
+      const data=this.unpack(b).slice();
+      for(const e of changes){const lo=Math.max(e.start,b.start),hi=Math.min(e.start+e.data.length,b.start+b.size);data.set(e.data.subarray(lo-e.start,hi-e.start),lo-b.start);}
+      if(split){const cut=cab.size-b.start;rawBlock(data.subarray(0,cut),b.flag);addExtra();rawBlock(data.subarray(cut),b.flag);}
+      else rawBlock(data,b.flag);
+    }
+    const names=this.dirs.map(d=>encoder.encode(d.name));
+    const info=bytes(24+out.length*10+names.reduce((n,s)=>n+21+s.length,0));const d=view(info);
+    d.setUint32(16,out.length);let p=20;
+    for(const b of out){d.setUint32(p,b.size);d.setUint32(p+4,b.data.length);d.setUint16(p+8,b.flag);p+=10;}
+    d.setUint32(p,this.dirs.length);p+=4;
+    this.dirs.forEach((v,i)=>{d.setBigUint64(p,BigInt(v.start+(i?grown:0)));d.setBigUint64(p+8,BigInt(v.size+(i?0:grown)));d.setUint32(p+16,v.flag);info.set(names[i],p+20);p+=21+names[i].length;});
+    const header=this.data.slice(0,this.headEnd),h=view(header),padding=bytes(align(info.length,16)-info.length);
+    const size=header.length+info.length+padding.length+out.reduce((n,b)=>n+b.data.length,0);
+    h.setBigUint64(this.headerAt,BigInt(size));h.setUint32(this.headerAt+8,info.length);h.setUint32(this.headerAt+12,info.length);h.setUint32(this.headerAt+16,this.flags&~63);
+    return new Blob([header,info,padding,...out.map(b=>b.data)]);
+  }
+}
+
+const $=id=>document.getElementById(id), elt=(tag,txt)=>{const n=document.createElement(tag);if(txt!==undefined)n.textContent=txt;return n;};
+const named={
+  "FiveFretGuitar.Default":"Instrument guitar · Five frets",
+  "FourLaneDrums.Default":"Drums · Four-lane kit",
+  "Keyboard.1-Default":"Keyboard · Default","Keyboard.2-KeyJam":"Keyboard · KeyJam",
+  "MidiDevice.1-Drumkit.Default":"MIDI · Drum kit","MidiDevice.2-Drumkit.SwappedCymbals":"MIDI · Swapped cymbals","MidiDevice.3-Keyboard":"MIDI · Keyboard",
+  "Gamepad.1-Controller.Default":"Gamepad · Standard","Gamepad.4-Controller.Shoulders":"Gamepad · Shoulder layout",
+  "Gamepad.2-RoGuitar":"Gamepad guitar · RoGuitar","Gamepad.5-OtherGuitar":"Gamepad guitar · Other guitar"
+};
+const padButtons=["buttonSouth","buttonEast","buttonWest","buttonNorth","leftShoulder","rightShoulder","leftTrigger","rightTrigger","select","start","leftStickPress","rightStickPress","dpad/up","dpad/down","dpad/left","dpad/right"];
+const padNames=["A / Cross","B / Circle","X / Square","Y / Triangle","LB / L1","RB / R1","LT / L2","RT / R2","View / Share","Menu / Options","Left stick press","Right stick press","D-pad up","D-pad down","D-pad left","D-pad right"];
+const colors=["Green","Red","Yellow","Blue","Orange"];
+const keyNames={Backquote:"backquote",Minus:"minus",Equal:"equals",BracketLeft:"leftBracket",BracketRight:"rightBracket",Backslash:"backslash",Semicolon:"semicolon",Quote:"quote",Comma:"comma",Period:"period",Slash:"slash",ArrowUp:"upArrow",ArrowDown:"downArrow",ArrowLeft:"leftArrow",ArrowRight:"rightArrow",ControlLeft:"leftCtrl",ControlRight:"rightCtrl",ShiftLeft:"leftShift",ShiftRight:"rightShift",AltLeft:"leftAlt",AltRight:"rightAlt",MetaLeft:"leftMeta",MetaRight:"rightMeta",NumpadEnter:"numpadEnter",NumpadAdd:"numpadPlus",NumpadSubtract:"numpadMinus",NumpadMultiply:"numpadMultiply",NumpadDivide:"numpadDivide",NumpadDecimal:"numpadPeriod",Space:"space",Tab:"tab",Escape:"escape",Enter:"enter",Backspace:"backspace",Delete:"delete",Insert:"insert",Home:"home",End:"end",PageUp:"pageUp",PageDown:"pageDown",CapsLock:"capsLock",NumLock:"numLock",ScrollLock:"scrollLock",Pause:"pause",PrintScreen:"printScreen"};
+function unityKey(code){if(/^Key[A-Z]$/.test(code))return code.slice(-1).toLowerCase();if(/^Digit\d$/.test(code))return code.slice(-1);if(/^Numpad\d$/.test(code))return "numpad"+code.slice(-1);if(/^F([1-9]|1[0-2])$/.test(code))return code.toLowerCase();return keyNames[code];}
+const clone=v=>JSON.parse(JSON.stringify(v)),pathOf=b=>typeof b==="string"?b:b.Path;
+const words=t=>t.replace(/([a-z0-9])([A-Z])/g,"$1 $2").replaceAll("/"," ").replace(/^./,c=>c.toUpperCase());
+function label(path){const i=padButtons.indexOf(path?.replace("<Gamepad>/",""));if(i>=0)return padNames[i];return words((path||"").replace(/^<[^>]+>\//,""));}
+let bundle=null,profile=null,action="",draft=[],listenStop=null,dirty=false;
+const scheme=()=>profile.doc.Schemes[0],bindings=()=>scheme().Bindings;
+function msg(text,error=false){$("status").textContent=text;$("status").classList.toggle("error",error);}
+function opts(el,pairs){el.replaceChildren(...pairs.map(([value,title])=>new Option(title,value)));}
+function refresh(){
+  dirty=bundle.profiles.some(p=>JSON.stringify(p.doc)!==p.before);
+  $("download").disabled=!dirty;showControls();
+  const count=bundle.profiles.reduce((n,p)=>{const original=JSON.parse(p.before).Schemes[0].Bindings;return n+Object.entries(p.doc.Schemes[0].Bindings).filter(([k,v])=>JSON.stringify(v)!==JSON.stringify(original[k])).length;},0);
+  $("changes").textContent=count?count+" edited action"+(count===1?"":"s")+" in this bundle":"Choose an action to edit.";
+  syncSolo();const original=JSON.parse(profile.before).Schemes[0].Bindings;
+  const rows=$("rows");rows.replaceChildren();
+  const filter=$("search").value.trim().toLowerCase(),group=$("group").value;
+  $("context").textContent=groupLabel(group);
+  for(const [key,items] of Object.entries(bindings())){
+    const [map,name]=key.split("/");if((activeTab==="menu"?!isMenuGroup(map):map!==group)||!(key+" "+words(name)+" "+items.map(b=>label(pathOf(b))).join(" ")).toLowerCase().includes(filter))continue;
+    const row=elt("div");row.className="row";
+    const caption=elt("div");caption.append(elt("strong",words(name)),elt("br"),elt("small",groupLabel(map)));
+    const current=elt("span",describe(original[key]));current.className="current";
+    const changed=JSON.stringify(items)!==JSON.stringify(original[key]);
+    const proposed=elt("span",changed?describe(items):"—");proposed.className="new "+(changed?"changed":"muted");
+    if(!changed)proposed.setAttribute("aria-label","No change");
+    const button=elt("button","Edit");button.setAttribute("aria-label","Edit "+words(name)+" · "+groupLabel(map));button.onclick=()=>edit(key);
+    row.dataset.action=key;row.append(caption,current,proposed,button);rows.append(row);
+  }
+  if(!rows.children.length)rows.append(elt("p","No matching actions."));
+}
+const groupLabels = {
+  Menu: "Menu navigation",
+  FiveFretGuitar: "Gameplay · Five-fret guitar",
+  FiveLaneGamepad: "Gameplay · Five-lane gamepad",
+  FourLaneDrums: "Gameplay · Four-lane drums",
+  FourLaneGamepad: "Gameplay · Four-lane gamepad",
+  Vocals: "Gameplay · Vocals",
+  NjConsole: "Console controls"
+};
+const groupLabel = group => groupLabels[group] || words(group);
+
+const isMenuGroup = group => group === "Menu" || group === "NjConsole";
+let activeTab = "menu";
+let lastSongMode = "";
+
+function chooseBindingGroup() {
+  const picker = $("group");
+  const groups = [...new Set(Object.keys(bindings()).map(key => key.split("/")[0]))];
+  const modes = groups.filter(group => !isMenuGroup(group));
+  const menu = groups.filter(isMenuGroup);
+  if (!menu.length) activeTab = "gameplay";
+  if (!modes.length) activeTab = "menu";
+  const inMenu = activeTab === "menu";
+  const available = inMenu ? menu : modes;
+  opts(picker, available.map(group => [group, groupLabel(group).replace(/^Gameplay · /, "")]));
+  if (inMenu && menu.includes("Menu")) picker.value = "Menu";
+  if (!inMenu && modes.includes(lastSongMode)) picker.value = lastSongMode;
+  $("modeLabel").hidden = inMenu || modes.length <= 1;
+  $("menuTab").disabled = !menu.length;
+  $("gameplayTab").disabled = !modes.length;
+  const selected = $(activeTab + "Tab");
+  for (const tab of $("scopeTabs").querySelectorAll("button")) {
+    tab.setAttribute("aria-selected", String(tab === selected));
+    tab.tabIndex = tab === selected ? 0 : -1;
+  }
+  $("bindingsPanel").setAttribute("aria-labelledby", selected.id);
+  $("scopeHelp").textContent = inMenu
+    ? "These buttons control menus. To change how you play a song, open Gameplay."
+    : "These buttons control the selected song mode. Menu navigation has its own bindings.";
+  $("search").value = "";
+}
+
+function selectTab(name) {
+  if (activeTab === "gameplay") lastSongMode = $("group").value;
+  activeTab = name;
+  chooseBindingGroup();
+  refresh();
+}
+$("menuTab").onclick = () => selectTab("menu");
+$("gameplayTab").onclick = () => selectTab("gameplay");
+$("scopeTabs").onkeydown = event => {
+  if (!["ArrowLeft", "ArrowRight", "Home", "End"].includes(event.key)) return;
+  event.preventDefault();
+  const tabs = [...$("scopeTabs").querySelectorAll("button:enabled")];
+  const target = event.key === "Home" ? tabs[0] : event.key === "End" ? tabs[tabs.length - 1]
+    : tabs.find(tab => tab !== event.target) || event.target;
+  target.focus();
+  target.click();
+};
+
+function selectProfile(){
+  profile=bundle.profiles.find(p=>p.spec.group===$("profile").value);
+  chooseBindingGroup();
+  refresh();
+}
+$("file").onchange=async e=>{
+  const file=e.target.files[0];e.target.value="";if(!file)return;
+  if(dirty&&!confirm("Discard the current edits and open another bundle?"))return;
+  $("file").disabled=true;
+  try{check(file.size>0&&file.size<200*1024*1024,"Choose the groupb or pcgroupb mapping bundle.");const newBundle=new Bundle(new Uint8Array(await file.arrayBuffer()));
+    mode="manual";bundle=newBundle;const profiles=bundle.profiles.map(p=>[p.spec.group,named[p.spec.group]||p.spec.group]).sort((a,b)=>a[1].localeCompare(b[1]));
+    opts($("profile"),profiles);$("editor").hidden=false;$("guide").open=false;
+    msg("Opened "+bundle.filename);selectProfile();
+  }catch(err){msg(err.message,true);}finally{$("file").disabled=false;}
+};
+$("profile").onchange=selectProfile;$("group").onchange=()=>{lastSongMode=$("group").value;$("search").value="";refresh();};$("search").oninput=refresh;
+function candidates(prefix){
+  const out=new Set();
+  for(const doc of [...Object.values(DEMO).flat(),...bundle.profiles.map(q=>q.doc)])if(doc.Schemes[0].DevicePath===prefix)for(const bs of Object.values(doc.Schemes[0].Bindings))for(const b of bs)if(!b.IsComposite)out.add(pathOf(b));
+  const add=(pref,names)=>names.forEach(n=>out.add(pref+"/"+n));
+  if(prefix==="<Mouse>")add(prefix,["leftButton","middleButton","rightButton","backButton","forwardButton"]);
+  if(prefix==="<Keyboard>")add(prefix,[..."abcdefghijklmnopqrstuvwxyz0123456789",...Object.values(keyNames),...Array.from({length:12},(_,i)=>"f"+(i+1)),...Array.from({length:10},(_,i)=>"numpad"+i)]);
+  if(prefix==="<Gamepad>")add(prefix,[...padButtons,...["leftStick","rightStick"].flatMap(s=>["up","down","left","right","x","y"].map(k=>s+"/"+k))]);
+  if(prefix==="<MidiDevice>")add(prefix,Array.from({length:128},(_,i)=>"note"+String(i).padStart(3,"0")));
+  if(prefix==="<FiveFretGuitar>"){
+    add("<XboxOneRockBandGuitar>",[...colors.map(c=>"solo"+c),"pickupSwitch"]);
+      for(const layout of soloLayouts)add("<"+layout+">",colors.map(c=>"solo"+c));
+      add("<RockBandGuitar>",["pickupSwitch"]);
+    add("<GuitarHeroGuitar>",[...colors.map(c=>"touch"+c),"spPedal"]);
+    add("<RiffmasterGuitar>",["leftStickPress","rightStickPress",...["leftStick","rightStick"].flatMap(s=>["up","down","left","right","x","y"].map(k=>s+"/"+k))]);
+    add(prefix,["start","select","whammy","tilt","dpad/up","dpad/down","dpad/left","dpad/right"]);
+  }
+  if(prefix==="<FourLaneDrumkit>")add(prefix,["kick1","kick2","start","select","buttonSouth","buttonEast","buttonWest","buttonNorth","dpad/up","dpad/down","dpad/left","dpad/right","redPad","yellowPad","bluePad","greenPad","yellowCymbal","blueCymbal","greenCymbal"]);
+  return [...out].filter(x=>typeof x==="string"&&x.startsWith("<")).sort((a,b)=>label(a).localeCompare(label(b)));
+}
+function describe(items){
+  if(!items?.length)return "Unbound";
+  return [...new Set(items.map(b=>b.IsComposite?"["+words(b.Name||b.Path)+"]":label(pathOf(b))||"Choose a button"))].join(" or ");
+}
+function originalAction(key){return JSON.parse(profile.before).Schemes[0].Bindings[key];}
+// Named solo-color controls in the game's PlasticBand guitar layouts.
+const soloLayouts=["RockBandGuitar","XboxOneRockBandGuitar","PS3RockBandGuitar","PS4RockBandGuitar","WiiRockBandGuitar","XInputRockBandGuitar",
+  "RiffmasterGuitar","PS4RiffmasterGuitar","PS5RiffmasterGuitar","XboxOneRiffmasterGuitar","PS4RiffmasterOverdriveGuitar","PS5RiffmasterOverdriveGuitar","XboxRiffmasterOverdriveGuitar",
+  "SantrollerHIDRockBandGuitar","SantrollerV2HIDRockBandGuitar","SantrollerXInputRockBandGuitar",
+  "ProGuitar","PS3ProGuitar","WiiProGuitar","XInputProGuitar"];
+const soloTargets=()=>colors.filter(c=>Array.isArray(bindings()[$("group").value+"/"+c])).flatMap(c=>soloLayouts.map(layout=>[$("group").value+"/"+c,"<"+layout+">/solo"+c]));
+function syncSolo(){
+  const visible=scheme().GroupName==="FiveFretGuitar.Default" && ["Menu","FiveFretGuitar"].includes($("group").value);
+  $("soloBox").hidden=!visible;if(!visible)return;
+  const targets=soloTargets(),total=targets.length;
+  const count=targets.filter(([k,path])=>bindings()[k]?.some(b=>pathOf(b)===path)).length;
+  $("solo").checked=count===total;$("solo").indeterminate=count>0&&count<total;
+  $("soloState").textContent=count===total?"On":count===0?"Off":"Some guitars";
+}
+let selected=0,rawPending=null;
+const learned=new Map();
+const mutable=()=>draft.map((b,i)=>b?.IsComposite?-1:i).filter(i=>i>=0);
+function message(title,info,listening=false){
+  $("recordState").textContent=title;$("editMsg").textContent=info;
+  $("recordBox").classList.toggle("listening",listening);$("stopRecord").hidden=!listening;$("recordAgain").hidden=listening;
+}
+function stopListening(){
+  const stop=listenStop;listenStop=null;if(stop)stop();
+  $("recordBox").classList.remove("listening");$("stopRecord").hidden=true;$("recordAgain").hidden=false;
+}
+function setPath(path){
+  if(selected<0){draft.push("");selected=draft.length-1;}
+  if(typeof draft[selected]==="string")draft[selected]=path;else draft[selected].Path=path;
+  $("exact").value=path;$("draftValue").textContent=JSON.stringify(draft)===JSON.stringify(bindings()[action])?"No change yet":describe(draft);
+  const option=[...$("target").options].find(o=>Number(o.value)===selected);
+  if(option)option.textContent=slotName(selected);
+  $("choice").value=[...$("choice").options].some(o=>o.value===path)?path:"";
+}
+function slotName(i){const b=draft[i];return (b.Name?words(b.Name)+" · ":"")+(label(pathOf(b))||"New button")+(/>\/solo/.test(pathOf(b))?" · "+words(pathOf(b).split(">")[0].slice(1)):"");}
+function renderSlots(){
+  stopListening();rawPending=null;
+  const indexes=mutable();
+  if(!indexes.includes(selected))selected=indexes[0]??-1;
+  opts($("target"),indexes.map(i=>[i,slotName(i)]));$("target").value=selected;
+  $("targetLabel").hidden=indexes.length<2;
+  $("currentValue").textContent=describe(bindings()[action]);$("draftValue").textContent=JSON.stringify(draft)===JSON.stringify(bindings()[action])?"No change yet":describe(draft);
+  const path=selected<0?"":pathOf(draft[selected]);
+  const names={"<XboxOneRockBandGuitar>":"Xbox Strat","<RockBandGuitar>":"Rock Band","<GuitarHeroGuitar>":"Guitar Hero","<RiffmasterGuitar>":"Riffmaster"};
+  const families={"<Gamepad>":"Gamepad","<FiveFretGuitar>":"Guitar","<FourLaneDrumkit>":"Drums","<Keyboard>":"Keyboard","<Mouse>":"Mouse","<MidiDevice>":"MIDI"};
+  $("choice").replaceChildren(new Option("Choose a button…",""));
+  for(const prefix of new Set([scheme().DevicePath,...Object.keys(families)])){
+    const group=document.createElement("optgroup");group.label=families[prefix]||prefix;
+    for(const path of candidates(prefix)){
+      const layout=path.split("/")[0], family=names[layout]||(layout!==prefix?words(layout.slice(1,-1)):"");
+      group.append(new Option(label(path)+(family?" ("+family+")":""),path));
+    }
+    $("choice").append(group);
+  }
+  for(const option of $("choice").options)option.title=option.value;
+  $("choice").value=path||"";$("exact").value=path||"";
+  $("remove").disabled=selected<0||!!draft[selected].IsPartOfComposite;
+}
+function decodeStrat(data){
+  const bytes=Uint8Array.from(atob(data),c=>c.charCodeAt(0));
+  if(bytes.length!==7)return null;
+  const buttons=new Set();const fret="<FiveFretGuitar>/",solo="<XboxOneRockBandGuitar>/solo";
+  colors.forEach((c,i)=>{if(bytes[5]&(1<<i))buttons.add(fret+c.toLowerCase()+"Fret");if(bytes[6]&(1<<i))buttons.add(solo+c);});
+  ["up","down","left","right"].forEach((d,i)=>{if(bytes[1]&(1<<i))buttons.add(fret+"dpad/"+d);});
+  if(bytes[0]&4)buttons.add(fret+"start");if(bytes[0]&8)buttons.add(fret+"select");
+  return {buttons,axes:[bytes[2],bytes[3],bytes[4]]};
+}
+let candidate=null;
+function reviewInput(path,source,name,raw=null){
+  candidate={before:clone(draft),slot:selected,source,name,raw,path};
+  setPath(path);
+  $("dialog").dataset.review="";
+  $("deviceName").textContent=source;
+  $("inputSignal").textContent="Pressed · "+name;
+  $("monitor").dataset.active="true";
+  message("Binding detected","Save this binding or press Rebind to try another.");
+  $("recordState").focus({preventScroll:true});
+}
+function savedInput(){
+  if(!candidate)return;
+  const {source,name,raw,path}=candidate;
+  if(raw)learned.set(raw,path);
+  const row=document.querySelector('[data-action="'+CSS.escape(action)+'"]');
+  const feedback=source+" · "+name;
+  if(row){
+    const note=elt("small",feedback);note.className="inputFeedback";
+    row.querySelector(".new").append(note);
+    row.querySelector("button").focus({preventScroll:true});
+  }
+  const changes=$("changes");
+  changes.textContent="Recorded "+name+" for "+words(action.split("/")[1])+". "+changes.textContent;
+}
+function record(){
+  stopListening();rawPending=null;
+  candidate=null;delete $("dialog").dataset.review;
+  const captureId=crypto.randomUUID();
+  const colorAction=colors.includes(action.split("/")[1]);
+  const midiProfile=scheme().DevicePath==="<MidiDevice>";
+  const slot=selected,abort=new AbortController(),ports=[],previous=new Map();
+  let closed=false,frame=0,nativeTimer=0,unknownTimer=0,lastNative=null,scanned=false;
+  let browserName="",browserHeld="",nativeHeld="",midiStatus="",midiStarting=false,midiAccess=null,nativePresent=false,firstPoll=true;
+  let receiverActive=false;
+  let windowsNames=[],windowsTimer=0,windowsPending=0,windowsPrevious=new Map();
+  function signal(device,input,active=false){
+    if($("deviceName").textContent!==device)$("deviceName").textContent=device;
+    if($("inputSignal").textContent!==input)$("inputSignal").textContent=input;
+    $("monitor").dataset.active=String(active);
+  }
+  function showController(){
+    const name=[nativePresent?(receiverActive?"Xbox Rock Band guitar · wireless receiver":"Xbox Rock Band guitar"):"",browserName,...(!browserName?windowsNames:[]),...ports.map(p=>p.name||"MIDI device")].filter(Boolean).join(" · ");
+    const held=nativeHeld||browserHeld;
+    signal(name||"Keyboard & mouse ready",held?"Held · "+held:nativePresent&&!lastNative?"Guitar connected · waiting for its first input report":name?"Ready for a press":midiStatus||"Waiting for a key or controller button",!!held);
+  }
+  function finish(path,device,input){
+    if(closed||selected!==slot)return;
+    stopListening();rawPending=null;
+    reviewInput(path,device,input||label(path));
+  }
+  function halt(info){if(closed)return;stopListening();message("Recording paused",info);}
+  function blur(){if(!midiStarting)halt("Return here and select Rebind.");}
+  function visibility(){if(document.hidden)halt("Return here and select Rebind.");}
+  function key(e){
+    if(e.repeat||e.target.closest("select,input,summary,button"))return;
+    e.preventDefault();e.stopImmediatePropagation();
+    const k=unityKey(e.code);
+    if(k)finish("<Keyboard>/"+k,"Keyboard",e.code);
+    else{
+      halt("This key has no known game input name. Pick a control below or record another key.");
+      signal("Keyboard","Pressed · "+(e.code||e.key),true);
+    }
+  }
+  function mouse(e){
+    if(e.pointerType!=="mouse")return;
+    const path=["leftButton","middleButton","rightButton","backButton","forwardButton"][e.button];
+    if(path){e.preventDefault();finish("<Mouse>/"+path,"Mouse");}
+  }
+  function note(e){
+    const [status,n,velocity]=e.data;
+    if((status&240)===144&&velocity>0&&n<128)finish("<MidiDevice>/note"+String(n).padStart(3,"0"),e.target.name||"MIDI device","Note "+n);
+  }
+  async function startMidi(){
+    if(closed||midiStarting||midiAccess)return;
+    midiStarting=true;$("enableMidi").disabled=true;
+    try{
+      const access=await navigator.requestMIDIAccess({sysex:false});if(closed)return;
+      midiAccess=access;
+      function syncPorts(){
+        for(const port of ports.splice(0))port.removeEventListener("midimessage",note);
+        for(const port of access.inputs.values())if(port.state!=="disconnected"){ports.push(port);port.addEventListener("midimessage",note);}
+        midiStatus=ports.length?"":"MIDI enabled · connect a MIDI device";
+      }
+      access.onstatechange=syncPorts;syncPorts();$("enableMidi").hidden=true;
+    }catch{if(!closed){midiStatus="MIDI unavailable · keyboard and controller recording is ready";$("editMsg").textContent=midiStatus;}}
+    finally{midiStarting=false;if(!closed){$("enableMidi").disabled=false;$("recordState").focus({preventScroll:true});}}
+  }
+  async function readNative(){
+    if(closed)return;
+    try{
+      const s=await (await api("record","strat",{signal:abort.signal,headers:{"X-Capture-Id":captureId,"X-Start-Capture":firstPoll?"1":"0"}})).json();
+      if(closed)return;
+      if(!s.available){nativeTimer=setTimeout(readNative,250);return;}
+      receiverActive=!!s.receiver;
+      let initialSnapshot=firstPoll;firstPoll=false;
+      nativePresent=s.connected;
+      if(!nativePresent){lastNative=null;nativeHeld="";}
+      for(const report of s.reports){
+        const next=decodeStrat(report);if(!next)continue;
+        const added=[...next.buttons].find(path=>!lastNative?.buttons.has(path));
+        if(added&&!initialSnapshot){finish(added,"Xbox Rock Band guitar");return;}
+        initialSnapshot=false;
+        if(lastNative)for(const [i,path] of ["<FiveFretGuitar>/tilt","<FiveFretGuitar>/whammy","<XboxOneRockBandGuitar>/pickupSwitch"].entries()){
+          if(i===0 && colorAction)continue; // Lifting the neck while reaching for a fret is common.
+          if(Math.abs(next.axes[i]-lastNative.axes[i])>(i===2?32:55)){finish(path,"Xbox Rock Band guitar");return;}
+        }
+        if(lastNative)lastNative.buttons=next.buttons;else lastNative=next;
+        nativeHeld=[...next.buttons].map(label).join(" + ");
+      }
+      showController();nativeTimer=setTimeout(readNative,35);
+    }catch{if(!closed)nativeTimer=setTimeout(readNative,500);}
+  }
+  function numbered(device,id,control){
+      if(learned.has(id)){finish(learned.get(id),device);return;}
+      stopListening();rawPending=id;
+      signal(device,"Pressed · "+control,true);
+      message("Button detected","Choose its name below so FretDesk can bind it.");
+      $("options").open=true;$("manualChoice").open=true;$("choice").value="";$("choice").focus();
+  }
+  function gamepadPress(g,c){
+    const control=c.name,id=JSON.stringify([g.id,g.mapping,control]);
+    if(unknownTimer)return;
+    function capture(){
+      if(closed)return;
+      if(c.path)finish(c.path,g.id);else numbered(g.id,id,control);
+    }
+    if(nativePresent||!c.path)unknownTimer=setTimeout(capture,120);else capture();
+  }
+  async function readWindows(){
+    try{
+      const devices=await (await api("record","joysticks",{signal:abort.signal})).json();
+      if(closed)return;
+      windowsNames=devices.map(d=>d.name);
+      const current=new Map();
+      for(const d of devices){
+        const prior=windowsPrevious.get(d.key),held=new Set(d.held);
+        current.set(d.key,held);
+        const pressed=prior&&d.held.find(c=>!prior.has(c));
+        if(pressed&&!windowsPending){
+          // Give a simultaneous named fret or standard gamepad event first choice.
+          windowsPending=setTimeout(()=>{
+            if(!closed)numbered(d.name,JSON.stringify(["winmm",d.key,pressed]),pressed);
+          },250);
+        }
+      }
+      windowsPrevious=current;
+    }catch{/* Other sources remain available on machines without WinMM joystick support. */}
+    if(!closed)windowsTimer=setTimeout(readWindows,35);
+  }
+  function scan(){
+    if(closed)return;
+    const names=[],held=[],present=new Set();
+    try{for(const g of navigator.getGamepads?.()||[]){
+      if(!g)continue;
+      names.push(g.id);
+      const instrument=/guitar|riffmaster|stratocaster|drum\s*(kit|set)|rock band.*drum/i.test(g.id);
+      const standard=g.mapping==="standard"&&!(instrument&&["<FiveFretGuitar>","<FourLaneDrumkit>"].includes(scheme().DevicePath));
+      const controls=g.buttons.map((b,i)=>({name:"Button "+(i+1),path:standard&&padButtons[i]?"<Gamepad>/"+padButtons[i]:null,down:b.pressed||b.value>.6}));
+      for(let i=0;i<g.axes.length;i++)for(const sign of [-1,1]){
+        const dir=i%2?(sign<0?"up":"down"):(sign<0?"left":"right");
+        controls.push({name:"Axis "+(i+1)+(sign<0?" −":" +"),path:standard&&i<4?"<Gamepad>/"+(i<2?"leftStick":"rightStick")+"/"+dir:null,down:g.axes[i]*sign>.72});
+      }
+      held.push(...controls.filter(c=>c.down).map(c=>c.path?label(c.path):c.name));
+      const id=g.index+"|"+g.id,prev=previous.get(id);present.add(id);
+      previous.set(id,controls.map(c=>c.down));
+      const c=controls.find((c,i)=>c.down&&(prev?!prev[i]:scanned&&i<g.buttons.length));
+      if(c){gamepadPress(g,c);if(closed)return;}
+    }}catch{/* Other input sources stay active if WebView cannot read a controller. */}
+    for(const id of previous.keys())if(!present.has(id))previous.delete(id);
+    scanned=true;browserName=names.join(" · ");browserHeld=held.join(" + ");showController();
+    frame=requestAnimationFrame(scan);
+  }
+  listenStop=()=>{
+    closed=true;abort.abort();
+    api("record","stop",{method:"POST",headers:{"X-Capture-Id":captureId}}).catch(()=>{});
+    cancelAnimationFrame(frame);clearTimeout(nativeTimer);clearTimeout(unknownTimer);
+    clearTimeout(windowsTimer);clearTimeout(windowsPending);
+    window.removeEventListener("keydown",key,true);window.removeEventListener("blur",blur);
+    document.removeEventListener("visibilitychange",visibility);
+    $("monitor").removeEventListener("pointerup",mouse);$("mouseHint").hidden=true;
+    $("enableMidi").onclick=null;$("enableMidi").hidden=true;
+    if(midiAccess)midiAccess.onstatechange=null;
+    for(const port of ports)port.removeEventListener("midimessage",note);
+  };
+  $("manualChoice").open=false;
+  $("recordState").focus({preventScroll:true});
+  message("Press any button","Press a key, fret, or gamepad button to bind it.",true);
+  $("mouseHint").hidden=false;
+  $("monitor").addEventListener("pointerup",mouse);
+  $("enableMidi").hidden=!navigator.requestMIDIAccess;$("enableMidi").disabled=false;$("enableMidi").onclick=startMidi;
+  window.addEventListener("keydown",key,true);window.addEventListener("blur",blur);
+  document.addEventListener("visibilitychange",visibility);
+  scan();readNative();readWindows();
+  if(navigator.requestMIDIAccess){
+    if(midiProfile)startMidi();
+    else navigator.permissions?.query({name:"midi",sysex:false}).then(p=>{if(p.state==="granted")startMidi();}).catch(()=>{});
+  }
+}
+
+function edit(key){
+  action=key;draft=clone(bindings()[key]);selected=mutable()[0]??-1;
+  $("title").textContent=words(key.split("/")[1]);$("actionMap").textContent=groupLabel(key.split("/")[0]);
+  $("options").open=false;$("advanced").open=false;$("pathDetails").open=false;renderSlots();$("dialog").showModal();record();
+}
+$("recordAgain").onclick=()=>{
+  if(candidate){draft=candidate.before;selected=candidate.slot;renderSlots();}
+  record();
+};
+$("stopRecord").onclick=()=>{stopListening();message("Recording stopped","Select Rebind, or pick a button from the list.");};
+$("target").onchange=()=>{selected=Number($("target").value);renderSlots();record();};
+$("manualChoice").ontoggle=()=>{if($("manualChoice").open&&listenStop){stopListening();message("Pick a button","Select the name printed on your control.");}};
+$("choice").onpointerdown=()=>{if(listenStop){stopListening();message("Choose a button","Select the control you want to use.");}};
+$("choice").onchange=()=>{
+  const path=$("choice").value;if(!path)return;stopListening();const raw=rawPending;rawPending=null;
+  reviewInput(path,raw?$("deviceName").textContent:"Manual selection",label(path),raw);
+};
+$("advanced").ontoggle=()=>{if($("advanced").open&&listenStop){stopListening();message("Manual edit","You can add an alternate or enter an exact path.");}};
+$("exact").oninput=()=>{stopListening();rawPending=null;setPath($("exact").value.trim());};
+$("add").onclick=()=>{draft.push("");selected=draft.length-1;renderSlots();record();};
+$("remove").onclick=()=>{if(selected<0||draft[selected].IsPartOfComposite)return;draft.splice(selected,1);renderSlots();message("Binding removed","Select Save to keep this change.");};
+$("revert").onclick=()=>{draft=clone(originalAction(action));renderSlots();message("Current bindings selected","Select Save to discard pending changes to this action.");};
+$("apply").onclick=()=>{if(rawPending){message("Choose the button name","Select the matching name or record again.");return;}
+  stopListening();for(const b of draft)if(!b.IsComposite&&!/^<[\w.\-]+>\/[\w./\-]+$/.test(pathOf(b))){
+    message("Choose a binding","Choose a control or remove the empty alternate.");return;
+  }
+  bindings()[action]=clone(draft);$("dialog").close();refresh();savedInput();
+};
+$("cancel").onclick=()=>$("dialog").close();
+$("dialog").addEventListener("close",()=>{if(!$("dialog").open)stopListening();});
+$("solo").onchange=()=>{
+  const enabled=$("solo").checked;
+  for(const [key,path] of soloTargets()){
+    const values=bindings()[key];if(!values)continue;
+    if(enabled){if(!values.some(b=>pathOf(b)===path))values.push(path);}
+    else bindings()[key]=values.filter(b=>pathOf(b)!==path);
+  }
+  refresh();msg("");
+};
+$("download").onclick=async()=>{
+  const button=$("download");button.disabled=true;
+  try{
+    const blob=bundle.export(),verified=new Bundle(new Uint8Array(await blob.arrayBuffer()));
+    check(verified.profiles.every((p,i)=>JSON.stringify(p.doc)===JSON.stringify(bundle.profiles[i].doc)),"Export verification failed.");
+    const url=URL.createObjectURL(blob),a=elt("a");a.href=url;a.download=bundle.filename;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),60000);
+    msg("Download ready. Use the original filename and keep your backup when installing after the game closes.");$("guide").open=true;
+  }catch(e){msg(e.message,true);}finally{button.disabled=!dirty;}
+};
+
+const connected = location.origin==="https://fretdesk.invalid" && location.pathname==="/editor";
+const token = connected ? location.hash.slice(1) : "";
+let mode=connected?"live":"preview", fileId="instruments", state=null;
+const originals = {
+  instruments:"0FA7F39A2D3A140CA1F6DB0875E7119069E2D739EF0532D969E07EC9F3D66B99",
+  gamepads:"7F8E3EE75C736C90E9199464468BE966B7E481C82984FF073D9C9764A03F35C2"
+};
+const examples=structuredClone(DEMO);
+function setBundle(next,chosen){
+  bundle=next;
+  const groups=mode==="manual"?next.profiles.map(p=>p.spec.group):Object.values(DEMO).flat().map(d=>d.Schemes[0].GroupName);
+  const options=groups.map(id=>[id,named[id]||id]).sort((a,b)=>a[1].localeCompare(b[1]));
+  opts($("profile"),options);
+  $("profile").value=next.profiles.some(p=>p.spec.group===chosen)?chosen:options.find(([id])=>next.profiles.some(p=>p.spec.group===id))[0];
+  $("editor").hidden=false;$("guide").open=false;selectProfile();
+}
+function showControls(){
+  $("download").hidden=mode!=="manual";$("install").hidden=mode==="manual";$("restore").hidden=mode==="manual";
+  $("install").disabled=!dirty||(mode==="live"&&!state?.original);
+  $("restore").disabled=false;
+  $("installedTarget").hidden=mode!=="live";
+  $("installedPath").textContent=mode==="live"?state?.path||"":"";
+  $("supply").hidden=mode!=="live"||!!state?.original;
+  $("family").value=fileId;$("families").hidden=mode==="manual";
+  $("kind").textContent=mode==="preview"?"Interactive preview":mode==="live"?"Steam installation":"Manual file";
+  $("manual").hidden=connected;
+  const needsBackup=mode==="live" && state && !state.original;
+  $("supply").hidden=!needsBackup;
+  const pad=mode==="manual"?bundle?.filename?.startsWith("pcgroupb_"):fileId==="gamepads";
+  $("bundleName").textContent=pad?"pcgroupb_assets_all_a2ad048c36aeadc8c10048cc789fa008.bundle":"groupb_assets_all_db895c31da3b6f92de335525be40dda0.bundle";
+  if(mode==="live"&&state)$("kind").textContent=needsBackup?"Add your original file":dirty?"Ready to install":"Edit your controls";
+  $("nextStep").textContent=needsBackup?"This file already has custom bindings. Pick a clean backup once to enable Install and Restore."
+    :mode==="preview"?"Try a binding here. To edit your game, choose File → Open installed bindings."
+    :mode==="manual"?"Edit a binding, then download the edited file."
+    :dirty?"Review the new bindings below. Close Stage Tour, then select Install changes."
+    :"Choose your controller and select Edit beside the action you want to change.";
+}
+$("profile").onchange=()=>{
+  const chosen=$("profile").value;
+  if(bundle.profiles.some(p=>p.spec.group===chosen)){selectProfile();return;}
+  $("profile").value=profile.spec.group;
+  if(dirty&&!confirm("Switching controller files will discard your pending edits. Switch profiles?"))return;
+  const id=Object.keys(DEMO).find(k=>DEMO[k].some(d=>d.Schemes[0].GroupName===chosen));
+  run(()=>connected?live(id,chosen):preview(id,chosen));
+};
+function preview(id,chosen){
+  fileId=id;mode="preview";
+  const profiles=examples[id].map(doc=>({doc:clone(doc),before:JSON.stringify(doc),spec:{group:doc.Schemes[0].GroupName}}));
+  setBundle({profiles},chosen);
+  msg("");
+}
+async function api(op,id,settings={}){
+  const response=await fetch("/"+op+"/"+id,{...settings,headers:{"X-Mapper-Session":token,...settings.headers},cache:"no-store"});
+  if(!response.ok)throw Error(await response.text());
+  return response;
+}
+async function sha(data){return Array.from(new Uint8Array(await crypto.subtle.digest("SHA-256",data)),b=>b.toString(16).padStart(2,"0")).join("").toUpperCase();}
+async function live(id,chosen){
+  const s=await (await api("state",id)).json();
+  const data=await (await api("bundle",id)).arrayBuffer();
+  check(await sha(data)===s.hash,"The mapping file changed while opening. Reload it.");
+  const next=new Bundle(new Uint8Array(data));
+  check(next.filename.startsWith(id==="instruments"?"groupb_":"pcgroupb_"),"Unexpected controller file.");
+  fileId=id;state=s;mode="live";setBundle(next,chosen);
+  msg("");
+}
+let busy=false;
+async function run(operation){
+  if(busy)return;
+  busy=true;document.querySelector("main").inert=true;
+  try{await operation();}catch(e){msg(e.message,true);}finally{busy=false;document.querySelector("main").inert=false;showControls();}
+}
+$("family").onchange=()=>{
+  const id=$("family").value;
+  if(dirty&&!confirm("Discard unsaved edits and switch controller files?")){$("family").value=fileId;return;}
+  run(()=>connected?live(id):preview(id));
+};
+function installFeedback(text,working=false,error=false){
+  $("installNotice").hidden=false;
+  $("installNotice").classList.toggle("error",error);
+  $("installProgress").hidden=!working;
+  $("dismissInstall").hidden=working;
+  $("installNoticeText").textContent=text;
+}
+$("dismissInstall").onclick=()=>$("installNotice").hidden=true;
+async function installStep(text){
+  installFeedback(text,true);
+  // Let WebView paint before bundle serialization can occupy its UI thread.
+  await new Promise(resolve=>{
+    const fallback=setTimeout(resolve,80);
+    requestAnimationFrame(()=>setTimeout(()=>{clearTimeout(fallback);resolve();},0));
+  });
+}
+$("install").onclick=()=>run(async()=>{
+  const chosen=$("profile").value;
+  $("install").textContent="Installing…";$("install").disabled=true;
+  try{
+    await installStep(mode==="preview"?"Applying preview changes…":"Preparing bindings…");
+    if(mode==="preview"){
+      examples[fileId]=bundle.profiles.map(p=>clone(p.doc));preview(fileId,chosen);
+      installFeedback("Preview updated.");msg("Preview applied. You can now try Restore Defaults.");return;
+    }
+    const blob=bundle.export(),data=await blob.arrayBuffer(),verify=new Bundle(new Uint8Array(data));
+    check(verify.profiles.every((p,i)=>JSON.stringify(p.doc)===JSON.stringify(bundle.profiles[i].doc)),"Export verification failed.");
+    const resultHash=await sha(data);
+    await installStep("Writing the controller file…");
+    await api("install",fileId,{method:"POST",body:blob,headers:{"X-Base-Hash":state.hash,"X-Result-Hash":resultHash}});
+    await installStep("Verifying installed bindings…");
+    await live(fileId,chosen);
+    check(state.hash===resultHash,"Installed bindings differ from the prepared file. Reopen installed bindings to check the current file.");
+    installFeedback("Installed and verified.");msg("Installed and verified. Launch Stage Tour to use your bindings.");
+  }catch(e){installFeedback(e.message,false,true);throw e;}
+  finally{$("install").textContent="Install changes";}
+});
+
+$("restore").onclick=()=>run(async()=>{
+  const simulated=mode==="preview";
+  const prompt=simulated?"Reset all preview bindings to their defaults?":"Restore the original Steam bindings for ALL instruments, keyboards, and gamepads? This removes custom keybinds and solo-fret edits across both controller files.";
+  if(!confirm(prompt))return;
+  const chosen=$("profile").value;
+  if(simulated){
+    for(const id of Object.keys(DEMO))examples[id]=clone(DEMO[id]);
+    preview(fileId,chosen);msg("All preview bindings restored to defaults.");return;
+  }
+  await api("defaults",fileId,{method:"POST",headers:{"X-Base-Hash":state.hash}});
+  await live(fileId,chosen);msg("Original Steam defaults restored and verified for all controller profiles.");
+});
+$("stockfile").onchange=e=>{const f=e.target.files[0];e.target.value="";if(!f)return;run(async()=>{
+  check(f.size>0&&f.size<200*1024*1024,"Choose the original mapping bundle.");
+  await api("original",fileId,{method:"POST",body:f});
+  state=await (await api("state",fileId)).json();
+  // Keep pending edits. A changed source is checked again by the installer.
+  if(await sha(bundle.data)!==state.hash){state=null;throw Error("Installed file changed. Reload the editor.");}
+  msg("Original verified and saved. You can install your edits.");
+});};
+if(connected){msg("Opening your installed controller profiles…");run(()=>live("instruments","FiveFretGuitar.Default"));}
+else { preview("instruments","FiveFretGuitar.Default");const startupNote=/*BOOT_NOTE*/;if(startupNote)msg(startupNote+" You can try the mapper here in preview."); }
+
+</script></html>
