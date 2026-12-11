@@ -2,7 +2,7 @@
 
 A player-made keyboard and controller binding editor for Stage Tour on Windows. Menu navigation and song controls have separate tabs.
 
-[Download the Windows x64 beta](https://github.com/novemberjames19-coder/FretDesk/releases/download/v1.4.6-beta/FretDesk-Stage-Tour-Keybind-Editor-v1.4.6-beta-Windows-x64.zip) · [VirusTotal report for the release ZIP](https://www.virustotal.com/gui/file/98fb30e437fa025d5df59a15994c60ad42f803c57a15f3fdffbeadbeb41ddef1/detection)
+[Download the Windows x64 beta](https://github.com/FretDesk/FretDesk/releases/download/v1.4.6-beta/FretDesk-Stage-Tour-Keybind-Editor-v1.4.6-beta-Windows-x64.zip) · [VirusTotal report for the release ZIP](https://www.virustotal.com/gui/file/98fb30e437fa025d5df59a15994c60ad42f803c57a15f3fdffbeadbeb41ddef1/detection)
 
 ![Gameplay bindings in the interactive preview](docs/gameplay-preview.png)
 
