@@ -1,0 +1,46 @@
+﻿FretDesk 1.4.6 beta
+A local Windows controller and keyboard mapper for Stage Tour.
+
+Run
+1. On a Windows x64 PC, right-click the ZIP and choose Extract All.
+2. Open the extracted FretDesk folder and double-click FretDesk.exe.
+3. If the mapper opens, setup is complete. Python is unnecessary.
+
+Startup help
+• Windows asks for .NET Framework — install the .NET Framework 4.8 Runtime from Microsoft. If the installer requests a restart, restart Windows and open FretDesk again.
+  https://dotnet.microsoft.com/en-us/download/dotnet-framework/net48
+• FretDesk asks for WebView2 — choose Yes to open Microsoft’s page. Download and run the Evergreen Bootstrapper, then open FretDesk again. For an offline PC, download the Evergreen Standalone Installer (x64) on a connected computer and transfer it.
+  https://developer.microsoft.com/microsoft-edge/webview2/#download-section
+• FretDesk names a missing DLL or config file — extract the whole ZIP again. Keep all its files together.
+• FretDesk opens in Preview — the app is running. Editing installed bindings requires Stage Tour on Steam, build 27266962.
+
+Use
+Choose your controller profile. Open the Menu tab for navigation or the Gameplay tab for songs. In Gameplay, choose your song mode if a selector appears. Each tab keeps its own bindings. For example, Green can use 1 in menus and A in five-fret songs.
+Click Edit next to an action. Press the new button once. Select Rebind to try again, Cancel to discard the recording, or Save to place it under New binding. When ready, close Stage Tour and select Install changes.
+
+If two buttons already trigger an action, Edit replaces the first and keeps the others. To replace a specific button, open More options in the recorder. If FretDesk sees an unfamiliar numbered button, pick its name once for the session. The solo-frets switch applies to the selected group only. It supports the Rock Band, Riffmaster, Santroller Rock Band and Pro Guitar layouts.
+
+Record from another device
+Press a key, gamepad button, or guitar fret while the recorder is open. For a mouse button, click inside the input box. For MIDI, open More options, select Enable MIDI if shown and play a note. Stage Tour may filter devices per player or profile, so try cross-device bindings in-game.
+
+Controller compatibility for this beta
+All 11 profiles can be edited. Actual button detection depends on the model, adapter and input mode. FretDesk reads keyboard and mouse events, MIDI notes, WebView gamepads, two Xbox Rock Band guitar hardware IDs (0738:4161 and 0E6F:0170), and controls exposed through the Windows joystick API. The Windows fallback asks you to name numbered buttons, axes or hat directions. Some devices can send the same input from more than one physical control.
+
+To test your controller, choose File > Open interactive preview. Click Edit, press one button, and check the device and button FretDesk displays. For guitars, try each fret row and both strum directions. For drums, try each pad, cymbal and pedal. To report a mismatch, include the model, adapter or connection mode, the button pressed and what appeared. Confirm a saved binding in a song before calling that model verified.
+
+Find the Steam file
+1. In the Steam Library, right-click Stage Tour and choose Manage > Browse local files.
+2. Open StageTour_Data > StreamingAssets > aa > StandaloneWindows64.
+3. In FretDesk, expand “Find the controller file in Steam” to see the exact filename for your selected profile.
+
+Preview
+File > Open interactive preview lets you try the editor without applying anything to your game. You can also launch FretDesk.exe --preview. When a supported game installation is unavailable, the app opens the preview automatically.
+
+Restore
+Restore Defaults resets all keyboard, gamepad and instrument profiles in both binding files to Steam build 27266962 defaults. FretDesk keeps its verified backups in %LOCALAPPDATA%\Stage Tour Keybind Editor\27266962. If your installed file was customized before first use, select Choose original file and pick a clean backup. The in-app Steam guide also explains how to preserve your custom files and recover an original through Steam.
+
+Release
+Version 1.4.6 beta, Windows x64. Supported game: Stage Tour on Steam, build 27266962. This community build is unsigned. Microsoft WebView2 redistribution notices are in Licenses.
+
+Xbox wireless Stratocaster
+If GameInput stops delivering frets, FretDesk can also read a Mad Catz Xbox One Stratocaster through a compatible installed WinPcap reader on the Xbox wireless adapter. The recorder opens only the matched receiver and selects reports from the paired guitar. Closing the recorder releases it. Players without that reader continue to use the ordinary controller inputs.
