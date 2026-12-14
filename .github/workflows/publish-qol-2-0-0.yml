@@ -1,0 +1,33 @@
+name: Publish FretDesk Backstage QoL 2.0.0
+on:
+  push:
+    branches: ['codex/publish-qol-2.0.0']
+permissions:
+  contents: write
+jobs:
+  publish:
+    if: github.repository == 'FretDesk/FretDesk' && github.event.before == '3565f3b63cd360d0a30ae69876b204572d7a96f5' && github.run_attempt == 1
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Verify the staged package and publish the release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          repo=FretDesk/FretDesk
+          package=FretDesk-Backstage-QoL-2.0.0-Windows-x64.zip
+          tag=qol-v2.0.0
+          target=307c9ab012cbaf965fab82293a9e19f56208bd04
+          test "$(gh api "repos/$repo/branches/main" --jq '.commit.sha')" = "3213cb4cf0d6d5aa05ba340de7d38d77779eb3a4"
+          test -z "$(gh api "repos/$repo/git/matching-refs/tags/$tag" --jq '.[].ref')"
+          for name in "$package" SHA256SUMS.txt RELEASE-NOTES.md; do
+            gh api -H 'Accept: application/vnd.github.raw+json' "repos/$repo/contents/$name?ref=3565f3b63cd360d0a30ae69876b204572d7a96f5" > "$name"
+          done
+          echo "321f1f66ccc7361b8325604f8e95e274f7e003562a8535c50bb7a203f02195f0  $package" | sha256sum --check -
+          sha256sum --check SHA256SUMS.txt
+          unzip -tq "$package"
+          gh release create "$tag" "$package" SHA256SUMS.txt --repo "$repo" \
+            --target "$target" --title "FretDesk Backstage QoL 2.0.0" \
+            --notes-file RELEASE-NOTES.md --latest
