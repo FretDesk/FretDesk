@@ -1,12 +1,14 @@
-# FretDesk controller guide · 53 profiles
+# FretDesk Backstage QoL 2.0.0 · 92 controller profiles
 
-Open **Backstage → Controllers** with Stage Tour closed. Match the output mode Windows receives, select **Turn on** and check **Soundcheck**. Start the game with **Play**. Choose **Turn off** and restart to remove a profile.
+Open **Backstage → Controllers** with Stage Tour closed. Match the output mode Windows receives, select **Turn on** and check **Soundcheck**. Start the game with **Play Stage Tour**. Choose **Turn off** and restart to remove a profile.
 
-Some receivers and adapters share a Windows input type. Choosing another preset for that same type replaces the conflicting preset. MIDI modules need a matching endpoint name. Use **Keybinds** for individual actions.
+Some receivers and adapters share a Windows input type. Choosing another preset for that same type replaces the conflicting preset. MIDI modules need a matching endpoint name. In **Keybinds**, turn on **Link Menu and Gameplay** to set matching primary buttons together. It starts off.
 
-These mappings were checked with game layouts and simulated inputs. Hardware, pairing and firmware vary. The GH5 Wii and one-player raphnet setup also has a player report. [Read the hardware notes and references](controller-references.md).
+Choose a category or **All**, then use **Find** (Ctrl+F) to search by model, connection mode or USB ID, such as **056E:2007**. For an unlisted USB guitar, drum kit or four- or five-lane arcade unit, use **Controllers → Add custom controller → Start setup**. Complete all prompts, choose **Save USB layout** and restart. Find **Import**, **Export** and **Remove** under Saved USB layouts. Press F1 in Backstage for the full guide. For a recognized instrument, use **Keybinds → Gameplay** for note changes.
 
-## Guitars (24)
+Tests used simulated reports and the game’s input actions. Players have also reported Wii guitars working with the one-player raphnet adapter and the ELECOM JC-W01U. Firmware and hardware can differ. [Read the hardware notes and references](controller-references.md).
+
+## Guitars (51)
 
 ### Guitar Hero five-fret • Wii / raphnet
 
@@ -17,6 +19,196 @@ Five fret colors play the five lanes. Strum up/down, + joins, − activates powe
 GH5/Band Hero reference profile. Wii Les Paul, World Tour and Warriors of Rock share the raphnet guitar protocol with a matching descriptor.
 
 *Reference* · GH5 confirmed by a player and simulated in Stage Tour
+
+### Guitar Hero five-fret • Wii / ELECOM JC-W01U
+
+Connect the guitar to JC-W01U (056E:2007) before USB. Disable Steam Input for Stage Tour. Turn this off before using a Classic Controller on the adapter.
+
+Green to orange use buttons 4, 3, 2, 1, 7. The hat strums up/down. Plus joins and Minus activates Octane. Whammy, tilt and touch strip are unmapped.
+
+Check all five frets and both strums in Soundcheck. Applies to matching single-port adapters. Some revisions may ignore guitar input.
+
+*Reference* · Player confirmed on QoL 1.1.26.2. Windows layout and game actions tested with simulated reports.
+
+### PS2 / ELECOM JC-P301U • 056E:2005
+
+Plug the guitar into the converter before USB. Use DirectInput, turn Steam Input off for Stage Tour and verify 056E:2005.
+
+Frets G to O use 8, 4, 2, 3, 1. Strum with the hat. Start 12 joins. Select 11 activates Octane.
+
+Test all seven inputs first. Some converters drop guitar signals. Tilt and whammy are unmapped. Turn off to use a regular pad.
+
+*Reference* · Experimental • Windows adapter map + PS2 guitar protocol
+
+### PS2 / ELECOM PS adapter • 0925:1802
+
+Plug the guitar into the converter before USB. Use DirectInput, turn Steam Input off for Stage Tour and verify 0925:1802.
+
+Frets G to O use 6, 2, 1, 3, 4. Strum with the hat. Start 9 joins. Select 10 activates Octane.
+
+Test all seven inputs first. Some converters drop guitar signals. Tilt and whammy are unmapped. Turn off to use a regular pad.
+
+*Reference* · Experimental • Windows adapter map + PS2 guitar protocol
+
+### PS2 / USB converter • 0810:0003
+
+Plug the guitar into the converter before USB. Use DirectInput, turn Steam Input off for Stage Tour and verify 0810:0003.
+
+Frets G to O use 6, 2, 1, 3, 4. Strum with the hat. Start 10 joins. Select 9 activates Octane.
+
+Test all seven inputs first. Some converters drop guitar signals. Tilt and whammy are unmapped. Turn off to use a regular pad.
+
+*Reference* · Experimental • Windows adapter map + PS2 guitar protocol
+
+### PS2 / USB converter • 0925:8800
+
+Plug the guitar into the converter before USB. Use DirectInput, turn Steam Input off for Stage Tour and verify 0925:8800.
+
+Frets G to O use 6, 2, 1, 3, 4. Strum with the hat. Start 9 joins. Select 10 activates Octane.
+
+Test all seven inputs first. Some converters drop guitar signals. Tilt and whammy are unmapped. Turn off to use a regular pad.
+
+*Reference* · Experimental • Windows adapter map + PS2 guitar protocol
+
+### PS2 / USB converter • 0925:8868
+
+Plug the guitar into the converter before USB. Use DirectInput, turn Steam Input off for Stage Tour and verify 0925:8868.
+
+Frets G to O use 7, 2, 1, 3, 4. Strum with the hat. Start 9 joins. Select 10 activates Octane.
+
+Test all seven inputs first. Some converters drop guitar signals. Tilt and whammy are unmapped. Turn off to use a regular pad.
+
+*Reference* · Experimental • Windows adapter map + PS2 guitar protocol
+
+### PS2 / USB converter • 0925:8888
+
+Plug the guitar into the converter before USB. Use DirectInput, turn Steam Input off for Stage Tour and verify 0925:8888.
+
+Frets G to O use 6, 2, 1, 3, 4. Strum with the hat. Start 9 joins. Select 10 activates Octane.
+
+Test all seven inputs first. Some converters drop guitar signals. Tilt and whammy are unmapped. Turn off to use a regular pad.
+
+*Reference* · Experimental • Windows adapter map + PS2 guitar protocol
+
+### PS2 / PlayStation adapter • 04D9:0F16
+
+Plug the guitar into the converter before USB. Use DirectInput, turn Steam Input off for Stage Tour and verify 04D9:0F16.
+
+Frets G to O use 6, 2, 1, 3, 4. Strum with the hat. Start 10 joins. Select 9 activates Octane.
+
+Test all seven inputs first. Some converters drop guitar signals. Tilt and whammy are unmapped. Turn off to use a regular pad.
+
+*Reference* · Experimental • Windows adapter map + PS2 guitar protocol
+
+### PS2 / PlayStation adapter • 05E3:0596
+
+Plug the guitar into the converter before USB. Use DirectInput, turn Steam Input off for Stage Tour and verify 05E3:0596.
+
+Frets G to O use 6, 2, 1, 3, 4. Strum with the hat. Start 9 joins. Select 10 activates Octane.
+
+Test all seven inputs first. Some converters drop guitar signals. Tilt and whammy are unmapped. Turn off to use a regular pad.
+
+*Reference* · Experimental • Windows adapter map + PS2 guitar protocol
+
+### PS2 / Technology Innovation • 22BA:0107
+
+Plug the guitar into the converter before USB. Use DirectInput, turn Steam Input off for Stage Tour and verify 22BA:0107.
+
+Frets G to O use 8, 2, 3, 1, 4. Strum with the hat. Start 10 joins. Select 9 activates Octane.
+
+Test all seven inputs first. Some converters drop guitar signals. Tilt and whammy are unmapped. Turn off to use a regular pad.
+
+*Reference* · Experimental • Windows adapter map + PS2 guitar protocol
+
+### PS2 / Sanwa • 0D9D:3011
+
+Plug the guitar into the converter before USB. Use DirectInput, turn Steam Input off for Stage Tour and verify 0D9D:3011.
+
+Frets G to O use 7, 2, 4, 1, 3. Strum with the hat. Start 10 joins. Select 9 activates Octane.
+
+Test all seven inputs first. Some converters drop guitar signals. Tilt and whammy are unmapped. Turn off to use a regular pad.
+
+*Reference* · Experimental • Windows adapter map + PS2 guitar protocol
+
+### PS2 / USB converter • 0D9D:3013
+
+Plug the guitar into the converter before USB. Use DirectInput, turn Steam Input off for Stage Tour and verify 0D9D:3013.
+
+Frets G to O use 7, 2, 4, 1, 3. Strum with the hat. Start 10 joins. Select 9 activates Octane.
+
+Test all seven inputs first. Some converters drop guitar signals. Tilt and whammy are unmapped. Turn off to use a regular pad.
+
+*Reference* · Experimental • Windows adapter map + PS2 guitar protocol
+
+### PS2 / USB converter • 146B:0303
+
+Plug the guitar into the converter before USB. Use DirectInput, turn Steam Input off for Stage Tour and verify 146B:0303.
+
+Frets G to O use 8, 2, 4, 1, 3. Strum with the hat. Start 10 joins. Select 9 activates Octane.
+
+Test all seven inputs first. Some converters drop guitar signals. Tilt and whammy are unmapped. Turn off to use a regular pad.
+
+*Reference* · Experimental • Windows adapter map + PS2 guitar protocol
+
+### PS2 / EMS Production • 0B43:0003
+
+Plug the guitar into the converter before USB. Use DirectInput, turn Steam Input off for Stage Tour and verify 0B43:0003.
+
+Frets G to O use 6, 2, 1, 3, 4. Strum buttons 13 / 15. Start 10 joins. Select 9 activates Octane.
+
+Test all seven inputs first. Some converters drop guitar signals. Tilt and whammy are unmapped. Turn off to use a regular pad.
+
+*Reference* · Experimental • Windows adapter map + PS2 guitar protocol
+
+### PS2 / Dual Plus • 1A15:2262
+
+Plug the guitar into the converter before USB. Use DirectInput, turn Steam Input off for Stage Tour and verify 1A15:2262.
+
+Frets G to O use 6, 2, 1, 3, 4. Strum buttons 13 / 15. Start 9 joins. Select 10 activates Octane.
+
+Test all seven inputs first. Some converters drop guitar signals. Tilt and whammy are unmapped. Turn off to use a regular pad.
+
+*Reference* · Experimental • Windows adapter map + PS2 guitar protocol
+
+### PS2 / TigerGame • 6666:8802
+
+Plug the guitar into the converter before USB. Use DirectInput, turn Steam Input off for Stage Tour and verify 6666:8802.
+
+Frets G to O use 6, 2, 1, 3, 4. Strum buttons 13 / 15. Start 9 joins. Select 10 activates Octane.
+
+Test all seven inputs first. Some converters drop guitar signals. Tilt and whammy are unmapped. Turn off to use a regular pad.
+
+*Reference* · Experimental • Windows adapter map + PS2 guitar protocol
+
+### PS2 / TigerGame • 6666:8804
+
+Plug the guitar into the converter before USB. Use DirectInput, turn Steam Input off for Stage Tour and verify 6666:8804.
+
+Frets G to O use 6, 2, 1, 3, 4. Strum buttons 13 / 15. Start 9 joins. Select 10 activates Octane.
+
+Test all seven inputs first. Some converters drop guitar signals. Tilt and whammy are unmapped. Turn off to use a regular pad.
+
+*Reference* · Experimental • Windows adapter map + PS2 guitar protocol
+
+### PS2 / PlayStation adapter • 6666:0667
+
+Plug the guitar into the converter before USB. Use DirectInput, turn Steam Input off for Stage Tour and verify 6666:0667.
+
+Frets G to O use 6, 2, 1, 3, 4. Strum buttons 13 / 15. Start 12 joins. Select 9 activates Octane.
+
+Test all seven inputs first. Some converters drop guitar signals. Tilt and whammy are unmapped. Turn off to use a regular pad.
+
+*Reference* · Experimental • Windows adapter map + PS2 guitar protocol
+
+### PS2 / raphnet PSX • 289B:0044
+
+Plug the guitar into the converter before USB. Use DirectInput, turn Steam Input off for Stage Tour and verify 289B:0044.
+
+Frets G to O use 10, 3, 4, 2, 1. Strum buttons 13 / 14. Start 5 joins. Select 6 activates Octane.
+
+Test all seven inputs first. Some converters drop guitar signals. Tilt and whammy are unmapped. Turn off to use a regular pad.
+
+*Reference* · Experimental • Windows adapter map + PS2 guitar protocol
 
 ### RetroCultMods V3 / solderless Revival kit • USB guitar
 
@@ -248,7 +440,87 @@ Shared Windows XInput gamepad layout. Select one XInput preset. Dedicated instru
 
 *Reference* · Retail Stage Tour guitar scheme; physical PC output needs confirmation
 
-## Drums (11)
+### Guitar Hero Live • Xbox 360
+
+Pair the guitar with a Guitar Hero Live Xbox 360 USB dongle. Pick the profile for the receiver. Use native instrument output and disable Steam Input.
+
+Five-fret mode. Black 1/2/3 play green/red/yellow and white 1/2 play blue/orange. White 3 or Select triggers Octane. The strum bar navigates and strums.
+
+Uses standard five-fret charts. Check a held fret plus a strum before playing. The iOS guitar uses a different connection.
+
+*Reference* · Experimental • game input layout and simulated actions
+
+### Guitar Hero Live • Xbox One
+
+Pair the guitar with a Guitar Hero Live Xbox One USB dongle. Pick the profile for the receiver. Use native instrument output and disable Steam Input.
+
+Five-fret mode. Black 1/2/3 play green/red/yellow and white 1/2 play blue/orange. White 3 or Select triggers Octane. The strum bar navigates and strums.
+
+Uses standard five-fret charts. Check a held fret plus a strum before playing. The iOS guitar uses a different connection.
+
+*Reference* · Experimental • game input layout and simulated actions
+
+### Guitar Hero Live • PS3 or Wii U
+
+Pair the guitar with a Guitar Hero Live PS3 or Wii U USB dongle. Pick the profile for the receiver. Use native instrument output and disable Steam Input.
+
+Five-fret mode. Black 1/2/3 play green/red/yellow and white 1/2 play blue/orange. White 3 or Select triggers Octane. The strum bar navigates and strums.
+
+Uses standard five-fret charts. Check a held fret plus a strum before playing. The iOS guitar uses a different connection.
+
+*Reference* · Experimental • game input layout and simulated actions
+
+### Guitar Hero Live • PS4
+
+Pair the guitar with a Guitar Hero Live PS4 USB dongle. Pick the profile for the receiver. Use native instrument output and disable Steam Input.
+
+Five-fret mode. Black 1/2/3 play green/red/yellow and white 1/2 play blue/orange. White 3 or Select triggers Octane. The strum bar navigates and strums.
+
+Uses standard five-fret charts. Check a held fret plus a strum before playing. The iOS guitar uses a different connection.
+
+*Reference* · Experimental • game input layout and simulated actions
+
+### Guitar Hero Live • Santroller
+
+Connect USB with Santroller six-fret output enabled. Verify that Windows exposes the instrument instead of an Xbox pad.
+
+Five-fret mode. Black 1/2/3 play green/red/yellow and white 1/2 play blue/orange. White 3 or Select triggers Octane. The strum bar navigates and strums.
+
+Uses standard five-fret charts. Check a held fret plus a strum before playing. The iOS guitar uses a different connection.
+
+*Reference* · Experimental • game input layout and simulated actions
+
+### Rock Band 3 Pro Guitar • Xbox 360
+
+Pair to an Xbox 360 Wireless Gaming Receiver for Windows. Check for the original instrument report.
+
+Five-fret mode uses the five color flags and their solo equivalents. Strings 1/3/5 strum up and 2/4/6 strum down. Select triggers Octane.
+
+Requires the color flags and string strikes in the controller report. Standard charts only. No pitch tracking or Pro charts.
+
+*Reference* · Experimental • game input layout and simulated actions
+
+### Rock Band 3 Pro Guitar • PS3
+
+Connect the matching PS3 instrument USB receiver to the PC and sync the instrument.
+
+Five-fret mode uses the five color flags and their solo equivalents. Strings 1/3/5 strum up and 2/4/6 strum down. Select triggers Octane.
+
+Requires the color flags and string strikes in the controller report. Standard charts only. No pitch tracking or Pro charts.
+
+*Reference* · Experimental • game input layout and simulated actions
+
+### Rock Band 3 Pro Guitar • Wii
+
+Pair with the matching Wii instrument USB dongle. Use the device in console mode.
+
+Five-fret mode uses the five color flags and their solo equivalents. Strings 1/3/5 strum up and 2/4/6 strum down. Select triggers Octane.
+
+Requires the color flags and string strikes in the controller report. Standard charts only. No pitch tracking or Pro charts.
+
+*Reference* · Experimental • game input layout and simulated actions
+
+## Drums (12)
 
 ### Rock Band, ION and MIDI Pro-Adapter • Xbox 360
 
@@ -360,7 +632,17 @@ Santroller HID, V2 HID and XInput five-lane drum reports.
 
 *Reference* · Native five-lane layouts and Stage Tour four-lane actions
 
-## Arcade (7)
+### Four-lane drums • PS5 HID
+
+Connect a kit or receiver in native PS5 four-lane drum mode. Disable Steam Input for this connection.
+
+Color pads play the matching four lanes. Kick 1 plays kick and Start joins.
+
+Requires a PS5FourLaneDrumkit report. Use the separate CRKD drum profile for CRKD output.
+
+*Reference* · Experimental • Stage Tour PS5 four-lane layout
+
+## Arcade (16)
 
 ### 8BitDo Arcade Stick (Windows/Switch model)
 
@@ -432,7 +714,97 @@ Four-lane arcade taps. Shared Windows keyboard. Select one keyboard preset. Also
 
 *Reference* · DJ-DAO keyboard diagram and stock keyboard binding slots
 
-## MIDI drums (11)
+### Rock Band 3 Pro Keyboard • Xbox 360
+
+Pair to an Xbox 360 Wireless Gaming Receiver for Windows. Check for the original instrument report.
+
+Gamepad lanes 1–5 use keys 1, 3, 5, 6, 8 or the same notes one octave up. Use the first four for four lanes. Overdrive triggers Octane.
+
+Press Start to join. This requires the console keyboard report. A MIDI-only output uses the separate MIDI scheme.
+
+*Reference* · Experimental • game input layout and simulated actions
+
+### DJ Hero turntable • Xbox 360
+
+Pair to an Xbox 360 Wireless Gaming Receiver for Windows. Check for the original instrument report.
+
+Gamepad lanes 1–3 use green, red and blue on either deck. Bottom face button plays lane 4, right face button plays lane 5. Select activates Octane.
+
+Choose four- or five-lane gamepad mode. The platter axis, fader and effects knob are unused.
+
+*Reference* · Experimental • game input layout and simulated actions
+
+### Rock Band 3 Pro Keyboard • PS3
+
+Connect the matching PS3 instrument USB receiver to the PC and sync the instrument.
+
+Gamepad lanes 1–5 use keys 1, 3, 5, 6, 8 or the same notes one octave up. Use the first four for four lanes. Overdrive triggers Octane.
+
+Press Start to join. This requires the console keyboard report. A MIDI-only output uses the separate MIDI scheme.
+
+*Reference* · Experimental • game input layout and simulated actions
+
+### DJ Hero turntable • PS3
+
+Connect the matching PS3 instrument USB receiver to the PC and sync the instrument.
+
+Gamepad lanes 1–3 use green, red and blue on either deck. Bottom face button plays lane 4, right face button plays lane 5. Select activates Octane.
+
+Choose four- or five-lane gamepad mode. The platter axis, fader and effects knob are unused.
+
+*Reference* · Experimental • game input layout and simulated actions
+
+### Rock Band 3 Pro Keyboard • Wii
+
+Pair with the matching Wii instrument USB dongle. Use the device in console mode.
+
+Gamepad lanes 1–5 use keys 1, 3, 5, 6, 8 or the same notes one octave up. Use the first four for four lanes. Overdrive triggers Octane.
+
+Press Start to join. This requires the console keyboard report. A MIDI-only output uses the separate MIDI scheme.
+
+*Reference* · Experimental • game input layout and simulated actions
+
+### DJ Hero turntable • Santroller
+
+Choose the turntable report on the programmed USB adapter. Verify that it exposes both the face buttons and deck buttons.
+
+Gamepad lanes 1–3 use green, red and blue on either deck. Bottom face button plays lane 4, right face button plays lane 5. Select activates Octane.
+
+Choose four- or five-lane gamepad mode. The platter axis, fader and effects knob are unused.
+
+*Reference* · Experimental • game input layout and simulated actions
+
+### Nintendo Switch Pro Controller
+
+Plug the Pro Controller into the PC with a USB data cable. Use native HID, with Steam Input disabled.
+
+Arcade 4 uses left trigger, left shoulder, right shoulder, right trigger. Arcade 5 adds D-pad right or the left face button in the middle. Start joins. Select activates Octane.
+
+Requires the named layout. If your software outputs an Xbox pad, use the XInput preset.
+
+*Reference* · Experimental • instrument layout and gamepad shoulder actions
+
+### PlayStation DUALSHOCK 3
+
+Connect with a mini-USB data cable. Use this only if the game reports a working DualShock 3 HID device.
+
+Arcade 4 uses left trigger, left shoulder, right shoulder, right trigger. Arcade 5 adds D-pad right or the left face button in the middle. Start joins. Select activates Octane.
+
+Requires the named layout. If your software outputs an Xbox pad, use the XInput preset.
+
+*Reference* · Experimental • instrument layout and gamepad shoulder actions
+
+### Santroller gamepad
+
+Select standard gamepad HID on the programmed USB device. Plug into a PC USB port and confirm the standard shoulder buttons work.
+
+Arcade 4 uses left trigger, left shoulder, right shoulder, right trigger. Arcade 5 adds D-pad right or the left face button in the middle. Start joins. Select activates Octane.
+
+Requires the named layout. If your software outputs an Xbox pad, use the XInput preset.
+
+*Reference* · Experimental • instrument layout and gamepad shoulder actions
+
+## MIDI drums (13)
 
 ### Roland TD-17 series (USB MIDI)
 
@@ -543,3 +915,23 @@ Kick 36, snare 38/40, toms 48/45/43 plus rims 50/47/58. Hi-hat 42/46/23/44/21 pl
 Use a Surge endpoint. The optional fourth tom shares green with tom 3.
 
 *Reference* · Alesis Surge module guide, page 38
+
+### Roland TD-1 (USB MIDI)
+
+Use the USB computer connection. Choose the TD-1 endpoint. Use factory note assignments.
+
+Kick 36, snare 38/40, toms 48/45/43. Hi-hat 42/46/22/26/44, ride 51/59 and crashes 49/55/57/52.
+
+Confirm the note numbers in Soundcheck. Available zones depend on the pads. A generic MIDI cable name cannot identify the module.
+
+*Reference* · Roland TD-1 manual, page 10
+
+### Roland TD-02 (USB MIDI, configured map)
+
+Use the USB computer connection. Choose the TD-02 endpoint. Verify the pad assignments below in MIDI NOTE NO.
+
+Kick 36, snare 38/40, toms 48/45/43. Hi-hat 42/46/22/26/44, ride 51/59 and crashes 49/55/57/52.
+
+Confirm the note numbers in Soundcheck. Available zones depend on the pads. A generic MIDI cable name cannot identify the module.
+
+*Reference* · Player-configured TD-1 style map using TD-02 MIDI notes
