@@ -6,7 +6,7 @@ permissions:
   contents: write
 jobs:
   publish:
-    if: github.repository == 'FretDesk/FretDesk' && github.event.before == '3565f3b63cd360d0a30ae69876b204572d7a96f5' && github.run_attempt == 1
+    if: github.repository == 'FretDesk/FretDesk' && github.event.before == '8d596957a293b58b442acc35fa6be317751b6016' && github.run_attempt == 1
     runs-on: ubuntu-latest
     timeout-minutes: 5
     steps:
@@ -22,8 +22,10 @@ jobs:
           target=307c9ab012cbaf965fab82293a9e19f56208bd04
           test "$(gh api "repos/$repo/branches/main" --jq '.commit.sha')" = "3213cb4cf0d6d5aa05ba340de7d38d77779eb3a4"
           test -z "$(gh api "repos/$repo/git/matching-refs/tags/$tag" --jq '.[].ref')"
+          git init -q
+          git fetch --no-tags --depth=1 "https://github.com/$repo.git" 3565f3b63cd360d0a30ae69876b204572d7a96f5
           for name in "$package" SHA256SUMS.txt RELEASE-NOTES.md; do
-            gh api -H 'Accept: application/vnd.github.raw+json' "repos/$repo/contents/$name?ref=3565f3b63cd360d0a30ae69876b204572d7a96f5" > "$name"
+            git show "FETCH_HEAD:$name" > "$name"
           done
           echo "321f1f66ccc7361b8325604f8e95e274f7e003562a8535c50bb7a203f02195f0  $package" | sha256sum --check -
           sha256sum --check SHA256SUMS.txt
