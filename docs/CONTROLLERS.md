@@ -1,6 +1,8 @@
-# FretDesk Backstage QoL 2.1.0 · 92 controller profiles
+# FretDesk Backstage QoL 2.1.1 · 92 controller profiles
 
 Open **Backstage → Controllers** with Stage Tour closed. Match the output mode Windows receives, select **Turn on** and check **Soundcheck**. Start the game with **Play Stage Tour**. Choose **Turn off** and restart to remove a profile.
+
+Use **Controllers → Auto-switch** to select unique instrument layouts and named MIDI endpoints when assigned. Restart Stage Tour after changing this. Manual profiles take priority. Generic inputs and adapters need manual setup.
 
 Some receivers and adapters share a Windows input type. Choosing another preset for that same type replaces the conflicting preset. MIDI modules need a matching endpoint name. In **Keybinds**, turn on **Link Menu and Gameplay** to set matching primary buttons together. It starts off.
 
