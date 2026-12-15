@@ -1,10 +1,13 @@
-# FretDesk Backstage QoL 2.0.0 · Player guide
+# FretDesk Backstage QoL 2.1.0 · Player guide
 
-**[Download for Windows x64](https://github.com/FretDesk/FretDesk/releases/download/qol-v2.0.0/FretDesk-Backstage-QoL-2.0.0-Windows-x64.zip)** · [Release notes](https://github.com/FretDesk/FretDesk/releases/tag/qol-v2.0.0) · [All controller profiles](CONTROLLERS.md) · [Back to FretDesk](../README.md)
+**[Download for Windows x64](https://github.com/FretDesk/FretDesk/releases/download/qol-v2.1.0/FretDesk-Backstage-QoL-2.1.0-Windows-x64.zip)** · [Release notes](https://github.com/FretDesk/FretDesk/releases/tag/qol-v2.1.0) · [All controller profiles](CONTROLLERS.md) · [Back to FretDesk](../README.md)
 
 | I want to… | Start here |
 | --- | --- |
 | Get into the game | [Install or update](#install-or-update) · [Dashboard](#from-the-dashboard-to-your-first-song) |
+| Stay up to date | [Automatic updates](#automatic-updates) |
+| Track my results | [Personal statistics](#personal-statistics) · [Quickplay history](#quickplay-history) |
+| Tune my instrument | [Auto-switch and tuning](#instrument-tuning) |
 | Connect an instrument | [Find a profile](#browse-controllers) · [Test inputs](#identify-and-test-an-instrument) · [Controller notes](#controller-profiles) |
 | Use an unlisted USB adapter | [Map and share layouts](#add-a-custom-controller) · [Guitar walkthrough](#map-a-usb-guitar-in-soundcheck) |
 | Change my buttons | [Link Menu and Gameplay](#set-menu-and-gameplay-together) · [Save several edits](#change-several-bindings-in-one-pass) |
@@ -16,19 +19,55 @@ This unofficial Windows x64 edition works with Stage Tour’s built-in catalog a
 
 ## Install or update
 
+Upgrading from a launcher without **Updates** takes one manual install. Use the new 2.1.0 dashboard after installation. The older launcher cannot check for new versions.
+
 1. Install Stage Tour through Steam, launch it once, then close the game. Keep Steam signed in.
-2. In File Explorer, right-click `FretDesk-Backstage-QoL-2.0.0-Windows-x64.zip` and choose **Extract All**. Use a new folder outside the game directory, such as `Documents\FretDesk QoL`. Keep the launcher, `mod` folder, and `StockBindings.json` together.
+2. In File Explorer, right-click `FretDesk-Backstage-QoL-2.1.0-Windows-x64.zip` and choose **Extract All**. Use a new folder outside the game directory, such as `Documents\FretDesk QoL`. Keep the launcher, `mod` folder, and `StockBindings.json` together.
 3. In Steam, right-click **Stage Tour → Manage → Browse local files**. Copy the full folder path from File Explorer. Open **FretDesk Backstage QoL.exe**, choose **Choose Game Folder**, and select that exact folder, including the drive letter. This matters if the game has moved or you have multiple Steam libraries.
-4. Choose **Install / Repair**. When the dashboard shows **Installed 2.0.0**, set up your controller below before choosing **Play Stage Tour**. The first modded launch can take longer while the loader prepares its files.
-5. Choose **Play Stage Tour** once. **Launching…** means Backstage is waiting for the game to start. In Stage Tour, open **Settings → Mod** below Credits. Check for **FretDesk Backstage QoL 2.0.0**, then select a category. The BepInEx console stays hidden.
+4. Choose **Install / Repair**. When the dashboard shows **Installed 2.1.0**, set up your controller below before choosing **Play Stage Tour**. The first modded launch can take longer while the loader prepares its files.
+5. Choose **Play Stage Tour** once. **Launching…** means Backstage is waiting for the game to start. In Stage Tour, open **Settings → Mod** below Credits. Check for **FretDesk Backstage QoL 2.1.0**, then select a category. The BepInEx console stays hidden.
 
 For updates, extract the new ZIP into a fresh folder and run **Install / Repair** from that launcher. Repair preserves existing QoL settings and saved profiles. You can move the extracted dashboard to your preferred monitor before choosing **Play Stage Tour**.
 
-![Choose the Steam game folder on the Backstage dashboard](qol20-dashboard.png)
+![Game folder selection in the earlier Backstage dashboard](qol20-dashboard.png)
+
+## Automatic updates
+
+Open **Backstage → Updates**. The default is **Notify me when a new version is available**. Backstage checks stable FretDesk QoL releases on GitHub at startup. The **Updates** button shows the new version when one is ready.
+
+![Update preferences with notifications selected](qol21-updates.png)
+
+- **Install stable QoL updates automatically** lets Backstage install a newer stable build on a future startup. Keep Stage Tour and Keybinds closed. The installed mod should match the dashboard you start. If the versions differ, first open the matching kit.
+- **Check manually** stops startup checks. Use **Check now**, then **Update** when you’re ready. If an update pauses, close the game and editor, then reopen Backstage or select **Update**.
+
+Backstage checks both GitHub asset hashes, the ZIP checksum and the launcher and plugin versions. It keeps your previous kit and saves new ones under `%LocalAppData%\FretDesk\QoL-updates`. Settings, local history and profiles carry over. If you need to roll back, choose **Check manually** first and run **Install / Repair** from an earlier kit.
+
+## Personal statistics
+
+Finish a Quickplay song as the main local player, then open **Backstage → Statistics**. Click **Refresh** if the window was already open. Search by song or artist, filter by instrument and difficulty, then use the arrows to review attempts. Personal bests compare the same instrument, difficulty, speed and modifiers. Expand the window for a graph of the last 16 runs with that setup.
+
+![Sample runs, streaks and hit rates in Statistics](qol21-statistics.png)
+
+*The screenshot uses simulated results.* Totals cover all recorded plays. Overall hit rate counts notes across those runs. In the timing breakdown, a chord at one timestamp counts once. The game determines perfect hits. A positive average means late and a negative one means early. Some parts have no timing samples.
+
+**Settings → Mod → Personal statistics → Save Quickplay history** starts on. Completed main-player Quickplay runs share one local history across profiles using this game folder. Failed runs, replays and bots are excluded. The history file contains no account IDs or player names. Close both apps before backing up `FretDeskStock\BepInEx\FretDeskStock\performances-v1.tsv`.
+
+## Quickplay history
+
+Tap **Find** and cycle **History** through Default, Recently played, Play count and Best accuracy. Try a genre, turn on **Hide FCs** to skip songs with a full combo, then select **Random match** to highlight a song within your results. Press Submit to choose it. **Clear Search** resets the text and history options. Clear other game filters separately.
+
+Play counts and recency begin with 2.1.0. Best accuracy and full combos can also use Stage Tour’s displayed best run. These filters span instruments.
+
+## Instrument tuning
+
+1. In **Backstage → Controllers**, turn on **Auto-switch** and restart Stage Tour. A saved profile takes priority. A unique instrument layout or named MIDI device can select a profile automatically. For generic pads, shared USB adapters and keyboard modes, select your profile explicitly.
+2. Under **Settings → Mod → Instrument tuning**, enable **Calibrate guitar**. Set rest with the whammy bar released. Increase deadzone a little if it wobbles, or lower full press if the bar never reaches maximum.
+3. For analog tilt, enable keybinds and tilt activation under **Controls**. Start at 100%. Raise sensitivity to trigger Octane with less tilt or lower it to reduce accidental activations. Digital tilt switches have fixed travel.
+4. For four-lane drums, enable **Filter drum hits**. Minimum strength works with velocity-sensitive pads. Start the double-hit filter at 0 ms. If a pad bounces, try 5 ms and test fast rolls. Higher values can suppress intentional strikes.
 
 ## From the dashboard to your first song
 
-**Play Stage Tour** starts this edition on your chosen monitor. **Install / Repair** verifies the included files. **Choose Game Folder** selects your Steam installation. **Controllers** sets up the hardware, **Soundcheck** tests its inputs and **Keybinds** changes individual actions. Press **F1** for **Guide** and **Ctrl+F** to search all 20 topics. **Quit** closes Backstage.
+**Play Stage Tour** starts this edition on your chosen monitor. **Install / Repair** verifies the included files. **Choose Game Folder** selects your Steam installation. **Controllers** sets up the hardware, **Soundcheck** tests its inputs and **Keybinds** changes individual actions. Press **F1** for **Guide** and **Ctrl+F** to search all 25 topics. **Quit** closes Backstage.
 
 ![Searching the built-in Guide for USB setup](qol20-guide.png)
 
@@ -104,15 +143,17 @@ Open **Backstage → Keybinds**, choose a controller profile and turn on **Link 
 
 ## In-game settings
 
-Open **Settings → Mod** below Credits. Check that the subtitle reads **FretDesk Backstage QoL 2.0.0**.
+Open **Settings → Mod** below Credits. Check that the subtitle reads **FretDesk Backstage QoL 2.1.0**.
 
 Submit a category to open its submenu. Move up from its first setting and choose **Back to categories** to return to the same category. Turn off an override to return to game behavior without losing your preferred values.
 
-![The seven category choices in Settings → Mod](qol20-mod.png)
+Under **Gameplay**, lower stage brightness to dim the venue or use the minimalist HUD to keep health, Octane and the playable track visible. Streamer mode hides FretDesk friend codes, Nerd Statistics and highway names. Turn on Stage Tour’s own Privacy Mode too and check your capture before going live. Other menus and notifications may still show personal information.
 
 | Section | What to change |
 | --- | --- |
 | Gameplay | Enable lyrics with chart colors when nobody sings. Set focus-loss and controller-disconnect pause for solo play. FretDesk skips automatic pauses online and during matchmaking. Toggle the centered online highway and Play Again. |
+| Personal statistics | See the last recorded run, hit rate and timing. Toggle local history. |
+| Instrument tuning | Set guitar response and four-lane drum filtering. |
 | Note highway | Turn on **Use FretDesk note visuals**. Choose Stage Tour, Colorblind, Neon or Custom lane and fret colors. Enable distinct HOPO caps, tap diamonds and drum markings. Toggle **SFX Phrase Notes**, **Keep lane colors during Octane** and **SFX Octane** independently. The scrolling Octane effect follows the selected highway color. New installations start with Orange. |
 | Highway view | Enable **Customize highway**. Set width from 70–115%, length from 70–120%, camera angle from −6° to +5° and board opacity from 0–100%. The animated five-lane sample previews the geometry and palette. The actual stage and instrument can differ. The hit line stays fixed and notes remain visible when the board fades. |
 | Audio | Turn on **Use FretDesk audio mix**. Set Gameplay Sounds, Drum Hit Sounds, Menu Sounds, Notification Sounds and Crowd & Ambience. Toggle Mute Track On Miss and Whammy Pitch Bend. Scroll down for lead guitar, bass, rhythm guitar, keys, drums and vocals. |
@@ -191,6 +232,10 @@ Wii Guitar Hero guitars and drums that attach to a Wii Remote can use an externa
 
 ### Online highways
 
+**Hide other online highways** under **Gameplay** hides remote instrument tracks on your display when you have a local highway. It keeps local players visible. Audio, scoring and other players’ screens are unchanged.
+
+The 2.1.0 plugin includes the departure fix for the shared highway display. It passed simulated disconnects with the game’s player removal routine. Please report remaining online issues with the number of players and whether you hosted.
+
 **Center my online highway** is on by default under **Mod → Gameplay**. In a joined online room with one local instrumentalist on your PC, your highway and HUD use solo size at screen center. Other instrument highways appear smaller at the sides. The layout applies on your own screen whether you host or join. If a remote instrumentalist leaves mid-song, their highway clears while the remaining players keep playing on their existing highways. This also applies to the standard split layout.
 
 
@@ -209,6 +254,6 @@ If Keybinds says **Button detected** and asks for its name, pick the physical co
 
 To report a problem, include the QoL version, game build, controller model, connection mode, Steam Input setting, exact steps, what happened and a short log excerpt. Remove usernames, local paths, account IDs and friend codes. Never attach game files or songs.
 
-Tested on Windows x64 with Stage Tour Steam build **27266962**. This is a player-made mod. Component notices are in the `licenses` folder.
+The highway checks used Windows x64 and Stage Tour Steam build **27382270**. This is a player-made mod. Component notices are in the `licenses` folder.
 
-[Back to FretDesk](../README.md) · [Previous public version for rollback](https://github.com/FretDesk/FretDesk/releases/tag/qol-v1.1.26) · [Community help](https://www.reddit.com/r/RhythmGameMods/)
+[Back to FretDesk](../README.md) · [Previous public version for rollback](https://github.com/FretDesk/FretDesk/releases/tag/qol-v2.0.0) · [Community help](https://www.reddit.com/r/RhythmGameMods/)

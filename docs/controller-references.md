@@ -1,4 +1,4 @@
-# Controller references for Backstage QoL 2.0.0
+# Controller references for Backstage QoL 2.1.0
 
 Choose a profile in **Backstage → Controllers** and restart Stage Tour. Use the output Windows receives. The same guitar can send a keyboard, gamepad or instrument report depending on its adapter. **Keybinds** edits take priority over the matching profile action while enabled. Disabling keybinds leaves the controller selection in place.
 
