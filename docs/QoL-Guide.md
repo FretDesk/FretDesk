@@ -1,6 +1,6 @@
-# FretDesk Backstage QoL 2.1.1 · Player guide
+# FretDesk Backstage QoL 2.1.2 · Player guide
 
-**[Download for Windows x64](https://github.com/FretDesk/FretDesk/releases/download/qol-v2.1.1/FretDesk-Backstage-QoL-2.1.1-Windows-x64.zip)** · [Release notes](https://github.com/FretDesk/FretDesk/releases/tag/qol-v2.1.1) · [All controller profiles](CONTROLLERS.md) · [Back to FretDesk](../README.md)
+**[Download for Windows x64](https://github.com/FretDesk/FretDesk/releases/download/qol-v2.1.2/FretDesk-Backstage-QoL-2.1.2-Windows-x64.zip)** · [Release notes](https://github.com/FretDesk/FretDesk/releases/tag/qol-v2.1.2) · [All controller profiles](CONTROLLERS.md) · [Back to FretDesk](../README.md)
 
 | I want to… | Start here |
 | --- | --- |
@@ -19,13 +19,13 @@ This unofficial Windows x64 edition works with Stage Tour’s built-in catalog a
 
 ## Install or update
 
-If you use 2.1.0, close Stage Tour and Keybinds and choose **Backstage → Updates → Check now → Update**. Upgrading from a launcher without **Updates** takes one manual install. Use the new 2.1.1 dashboard after installation. The older launcher cannot check for new versions.
+If you use 2.1.0 or 2.1.1, close Stage Tour and Keybinds and choose **Backstage → Updates → Check now → Update**. Upgrading from a launcher without **Updates** takes one manual install. Use the new 2.1.2 dashboard after installation. The older launcher cannot check for new versions.
 
 1. Install Stage Tour through Steam, launch it once, then close the game. Keep Steam signed in.
-2. In File Explorer, right-click `FretDesk-Backstage-QoL-2.1.1-Windows-x64.zip` and choose **Extract All**. Use a new folder outside the game directory, such as `Documents\FretDesk QoL`. Keep the launcher, `mod` folder, and `StockBindings.json` together.
+2. In File Explorer, right-click `FretDesk-Backstage-QoL-2.1.2-Windows-x64.zip` and choose **Extract All**. Use a new folder outside the game directory, such as `Documents\FretDesk QoL`. Keep the launcher, `mod` folder, and `StockBindings.json` together.
 3. In Steam, right-click **Stage Tour → Manage → Browse local files**. Copy the full folder path from File Explorer. Open **FretDesk Backstage QoL.exe**, choose **Choose Game Folder**, and select that exact folder, including the drive letter. This matters if the game has moved or you have multiple Steam libraries.
-4. Choose **Install / Repair**. When the dashboard shows **Installed 2.1.1**, set up your controller below before choosing **Play Stage Tour**. The first modded launch can take longer while the loader prepares its files.
-5. Choose **Play Stage Tour** once. **Launching…** means Backstage is waiting for the game to start. In Stage Tour, open **Settings → Mod** below Credits. Check for **FretDesk Backstage QoL 2.1.1**, then select a category. The BepInEx console stays hidden.
+4. Choose **Install / Repair**. When the dashboard shows **Installed 2.1.2**, set up your controller below before choosing **Play Stage Tour**. The first modded launch can take longer while the loader prepares its files.
+5. Choose **Play Stage Tour** once. **Launching…** means Backstage is waiting for the game to start. In Stage Tour, open **Settings → Mod** below Credits. Check for **FretDesk Backstage QoL 2.1.2**, then select a category. The BepInEx console stays hidden.
 
 For updates, extract the new ZIP into a fresh folder and run **Install / Repair** from that launcher. Repair preserves existing QoL settings and saved profiles. You can move the extracted dashboard to your preferred monitor before choosing **Play Stage Tour**.
 
@@ -52,17 +52,17 @@ Finish a Quickplay song as the main local player, then open **Backstage → Stat
 
 **Settings → Mod → Personal statistics → Save Quickplay history** starts on. Completed main-player Quickplay runs share one local history across profiles using this game folder. Failed runs, replays and bots are excluded. The history file contains no account IDs or player names. Close both apps before backing up `FretDeskStock\BepInEx\FretDeskStock\performances-v1.tsv`.
 
-## Choose your parts in Quickplay
+## Quickplay filters and random songs
 
-1. Open **Quickplay → Find**. Pick a sort order and change filters without waiting for the full list to reload between choices.
-2. Open **Instruments** and check every part your group needs. Choose **Drums** and **Vocals** to see only songs with both parts. Select a part again to remove it, or choose **Clear instruments** to keep your search and other filters.
-3. Choose **Apply changes** or go **Back**. The list and result count update together. **Random match** picks from your filtered songs.
+1. In **Quickplay → Find**, set your sort order and filters. Use green **Submit** to edit a row. Press **Select** to confirm, or **red Back** to clear filters. Both return to the list and show a song count.
+2. On the **song list**, press **Select** to open **Options**. Choose **Random in Section** to stay in the highlighted group, or **Random** to pick from all matching songs.
+3. Press green **Submit** to choose the highlighted song. You can keep browsing after a random pick.
 
 Hold **Find** and strum to browse section headers. Release **Find** to jump to the highlighted section.
 
 ## Quickplay history
 
-Tap **Find** and cycle **History** through Default, Recently played, Play count and Best accuracy. Try a genre, turn on **Hide FCs** to skip songs with a full combo, then select **Random match** to highlight a song within your results. Press Submit to choose it. **Clear Search** resets the text and history options. Clear other game filters separately.
+Tap **Find** and cycle **History** through Default, Recently played, Play count and Best accuracy. Try a genre, turn on **Hide FCs** to skip songs with a full combo, then select **Random match** to highlight a song within your results. Press Submit to choose it. **Clear Search** resets the text and history options. Press red Back on the main Find panel to clear all filters.
 
 Play counts and recency begin with 2.1.0. Best accuracy and full combos can also use Stage Tour’s displayed best run. These filters span instruments.
 
@@ -145,13 +145,13 @@ Open **Backstage → Keybinds**, choose a controller profile and turn on **Link 
 ### Search, jump and play
 
 - **Main menu** shows the current song, artist and available art. Click **Play in Quickplay** or use your mapped **Menu Select** action. The song is highlighted so you can choose your part before starting.
-- **Tap Find** in Quickplay. Choose **Search In** and **Find Songs**. Search All, Title, Artist or Genre. Try `artist:"Metallica"` for an exact artist, `title:sea` for a partial title or `genre:metal`. Strum through every match. The Find label and count show the active search. **Clear Search** removes the text. Clear any remaining native filters separately.
+- **Tap Find** in Quickplay. Choose **Search In** and **Find Songs**. Search All, Title, Artist or Genre. Try `artist:"Metallica"` for an exact artist, `title:sea` for a partial title or `genre:metal`. Strum through every match. The Find label and count show the active search. **Clear Search** resets text and history options. Press red Back on the main Find panel to clear all filters.
 - **Hold Find** for about half a second. Strum up or down to browse section headers, then release Find to jump. Use **Back** while holding Find to cancel. Switching the sort changes the sections.
 - **Online** shows **Your friend code** under Friends, Add Friend and Party Settings while signed in. Click **Copy** to share it privately. Wait for the code if the account is still loading. Hide it in public screenshots.
 
 ## In-game settings
 
-Open **Settings → Mod** below Credits. Check that the subtitle reads **FretDesk Backstage QoL 2.1.1**.
+Open **Settings → Mod** below Credits. Check that the subtitle reads **FretDesk Backstage QoL 2.1.2**.
 
 Submit a category to open its submenu. Move up from its first setting and choose **Back to categories** to return to the same category. Turn off an override to return to game behavior without losing your preferred values.
 
@@ -242,7 +242,7 @@ Wii Guitar Hero guitars and drums that attach to a Wii Remote can use an externa
 
 **Hide other online highways** under **Gameplay** hides remote instrument tracks on your display when you have a local highway. It keeps local players visible. Audio, scoring and other players’ screens are unchanged.
 
-The 2.1.1 plugin includes the departure fix for the shared highway display. It passed simulated disconnects with the game’s player removal routine. Please report remaining online issues with the number of players and whether you hosted.
+The 2.1.2 plugin includes the departure fix for the shared highway display. It passed simulated disconnects with the game’s player removal routine. Please report remaining online issues with the number of players and whether you hosted.
 
 **Center my online highway** is on by default under **Mod → Gameplay**. In a joined online room with one local instrumentalist on your PC, your highway and HUD use solo size at screen center. Other instrument highways appear smaller at the sides. The layout applies on your own screen whether you host or join. If a remote instrumentalist leaves mid-song, their highway clears while the remaining players keep playing on their existing highways. This also applies to the standard split layout.
 

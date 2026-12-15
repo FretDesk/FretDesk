@@ -1,16 +1,16 @@
-# FretDesk Backstage QoL 2.1.1
+# FretDesk Backstage QoL 2.1.2
 
 **Set up your instrument, find a song and tune your highway in Stage Tour on Windows.** Backstage works with the Steam game’s built-in catalog and performers.
 
-**[Download 2.1.1 for Windows x64](https://github.com/FretDesk/FretDesk/releases/download/qol-v2.1.1/FretDesk-Backstage-QoL-2.1.1-Windows-x64.zip)** · [Release notes and checksum](https://github.com/FretDesk/FretDesk/releases/tag/qol-v2.1.1) · [Illustrated guide](docs/QoL-Guide.md) · [All 92 profiles](docs/CONTROLLERS.md) · [Get help](https://github.com/FretDesk/FretDesk/issues)
+**[Download 2.1.2 for Windows x64](https://github.com/FretDesk/FretDesk/releases/download/qol-v2.1.2/FretDesk-Backstage-QoL-2.1.2-Windows-x64.zip)** · [Release notes and checksum](https://github.com/FretDesk/FretDesk/releases/tag/qol-v2.1.2) · [Illustrated guide](docs/QoL-Guide.md) · [All 92 profiles](docs/CONTROLLERS.md) · [Get help](https://github.com/FretDesk/FretDesk/issues)
 
 **Which FretDesk do I need?** Use this QoL mod for the built-in song catalog and in-game options. For a controller mapper that runs outside the game, see [FretDesk Standalone](https://github.com/FretDesk/Standalone). For custom song libraries and private parties, see [Backstage Unchained](https://github.com/FretDesk/Unchained).
 
-## What’s new in 2.1.1
+## Quickplay hotfix 2.1.2
 
-1. Open **Quickplay → Find**. Pick a sort order and change filters without waiting for the full list to reload between choices.
-2. Open **Instruments** and check every part your group needs. Choose **Drums** and **Vocals** to see only songs with both parts. Select a part again to remove it, or choose **Clear instruments** to keep your search and other filters.
-3. Choose **Apply changes** or go **Back**. The list and result count update together. **Random match** picks from your filtered songs.
+1. In **Quickplay → Find**, set your sort order and filters. Use green **Submit** to edit a row. Press **Select** to confirm, or **red Back** to clear filters. Both return to the list and show a song count.
+2. On the **song list**, press **Select** to open **Options**. Choose **Random in Section** to stay in the highlighted group, or **Random** to pick from all matching songs.
+3. Press green **Submit** to choose the highlighted song. You can keep browsing after a random pick.
 
 Hold **Find** and strum to browse section headers. Release **Find** to jump to the highlighted section.
 
@@ -34,12 +34,12 @@ Hold **Find** and strum to browse section headers. Release **Find** to jump to t
 
 ## Install or update
 
-**Already on 2.1.0?** Close Stage Tour and Keybinds, then choose **Backstage → Updates → Check now → Update**. If your launcher has no Updates button, install the Windows ZIP once using the steps below.
+**Already on 2.1.0 or 2.1.1?** Close Stage Tour and Keybinds, then choose **Backstage → Updates → Check now → Update**. If your launcher has no Updates button, install the Windows ZIP once using the steps below.
 
 1. Run Stage Tour through Steam once, then close it. In Steam, right-click **Stage Tour → Manage → Browse local files**. Keep that folder open.
 2. Download the **Windows x64 ZIP** above. Choose **Extract All** into a new folder outside the game. Keep the extracted files together. GitHub’s automatic source archives do not contain the launcher.
 3. Open **FretDesk Backstage QoL.exe → Choose Game Folder**. Match the folder containing `StageTour.exe`, **including the drive letter**. Choose **Install / Repair**. Updating this way preserves your QoL settings and profiles.
-4. Set up your instrument below or go straight to **Play Stage Tour**. The button reads **Launching…** during startup. The first launch can take longer. Look for **Settings → Mod** below Credits and check for **2.1.1**.
+4. Set up your instrument below or go straight to **Play Stage Tour**. The button reads **Launching…** during startup. The first launch can take longer. Look for **Settings → Mod** below Credits and check for **2.1.2**.
 
 **For automatic installs**, open **Updates → Install stable QoL updates automatically**. By default Backstage checks GitHub when you open it and alerts you. Automatic installation runs on a future startup with the current version installed, Backstage idle, and Stage Tour and Keybinds closed. Choose **Check manually** to stop startup checks.
 

@@ -1,4 +1,4 @@
-# FretDesk Backstage QoL 2.1.1 · 92 controller profiles
+# FretDesk Backstage QoL 2.1.2 · 92 controller profiles
 
 Open **Backstage → Controllers** with Stage Tour closed. Match the output mode Windows receives, select **Turn on** and check **Soundcheck**. Start the game with **Play Stage Tour**. Choose **Turn off** and restart to remove a profile.
 
