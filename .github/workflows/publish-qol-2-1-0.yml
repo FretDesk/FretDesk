@@ -1,0 +1,41 @@
+name: Publish FretDesk Backstage QoL 2.1.0
+on:
+  push:
+    branches: ['codex/publish-qol-2.1.0']
+permissions:
+  contents: write
+jobs:
+  publish:
+    if: github.repository == 'FretDesk/FretDesk' && github.event.before == '5ca087e0ffb0ec833601428b584f3c6f361ceefd' && github.run_attempt == 1
+    runs-on: ubuntu-latest
+    timeout-minutes: 6
+    steps:
+      - name: Check the staged release, publish and confirm both assets
+        env:
+          GH_TOKEN: ${{ github.token }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          repo=FretDesk/FretDesk
+          package=FretDesk-Backstage-QoL-2.1.0-Windows-x64.zip
+          tag=qol-v2.1.0
+          target=22160f37f21e36824bde9349fbd27c5b209b6b73
+          source=5ca087e0ffb0ec833601428b584f3c6f361ceefd
+          test "$(gh api "repos/$repo/branches/main" --jq '.commit.sha')" = "307c9ab012cbaf965fab82293a9e19f56208bd04"
+          test -z "$(gh api "repos/$repo/git/matching-refs/tags/$tag" --jq '.[].ref')"
+          git init -q
+          git fetch --no-tags --depth=1 "https://github.com/$repo.git" "$source"
+          test "$(git rev-parse FETCH_HEAD)" = "$source"
+          for name in "$package" SHA256SUMS.txt RELEASE-NOTES.md; do
+            git show "FETCH_HEAD:$name" > "$name"
+          done
+          echo "c8dd12d650005b9bfdfe8742b9d765723e04e34277e9d80ef20251b65632fe16  $package" | sha256sum --check -
+          echo "4a3b195ce4e0bc67b4bd293c5efdc37f7a820c6948eff2c2cee31103fb0b6670  SHA256SUMS.txt" | sha256sum --check -
+          echo "37fa5def5b2b46568d8c8d962d1c89f1e668f7ecbf435a5da4337df33ac46945  RELEASE-NOTES.md" | sha256sum --check -
+          sha256sum --check SHA256SUMS.txt
+          unzip -tq "$package"
+          test "$(unzip -p "$package" mod/BepInEx/plugins/FretDeskStock/FretDeskStock.dll | sha256sum | cut -d' ' -f1)" = "085c27af500a0b88f2c73ea9d3880447ba0a4923fb633830c724c3414f8d5d59"
+          gh release create "$tag" "$package" SHA256SUMS.txt --repo "$repo" \
+            --target "$target" --title "FretDesk Backstage QoL 2.1.0" \
+            --notes-file RELEASE-NOTES.md --latest
+          gh api "repos/$repo/releases/tags/$tag" --jq '.assets[] | [.name, .state, .digest]'
