@@ -4,6 +4,8 @@
 
 **[Download 2.1.0 for Windows x64](https://github.com/FretDesk/FretDesk/releases/download/qol-v2.1.0/FretDesk-Backstage-QoL-2.1.0-Windows-x64.zip)** · [Release notes and checksum](https://github.com/FretDesk/FretDesk/releases/tag/qol-v2.1.0) · [Illustrated guide](docs/QoL-Guide.md) · [All 92 profiles](docs/CONTROLLERS.md) · [Get help](https://github.com/FretDesk/FretDesk/issues)
 
+**Which FretDesk do I need?** Use this QoL mod for the built-in song catalog and in-game options. For a controller mapper that runs outside the game, see [FretDesk Standalone](https://github.com/FretDesk/Standalone). For custom song libraries and private parties, see [Backstage Unchained](https://github.com/FretDesk/Unchained).
+
 ## What’s new in 2.1
 
 **See where your last run improved.** Finish a Quickplay song, then open **Backstage → Statistics**. Pick a song and use the arrows to compare attempts on the same setup. See hit rate, misses, streaks, overhits and early, perfect and late hits. Positive timing means late, negative means early.
@@ -97,7 +99,7 @@ FretDesk is an unofficial community mod for Windows x64. The highway checks used
 
 ---
 
-## Standalone FretDesk Keybind Editor · 1.4.6 beta
+## Legacy FretDesk Keybind Editor · 1.4.6 beta
 
 A player-made keyboard and controller binding editor for Stage Tour on Windows. Menu navigation and song controls have separate tabs.
 
